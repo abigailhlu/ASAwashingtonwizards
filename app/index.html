@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wizards Lineup Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a front-office analysis tool, calm and exact
+   IDEA a scouting report: one question per screen, answered in a ruled table
+   PICTURE the five-spot lineup sheet beside its verdict and driver bars
+   COLOUR white cards on a light grey plane, near-black ink, one blue for bars, Wizards red only for selection
+   TYPE Inter throughout, four sizes
+   LAYOUT 12-column grid; laptop: controls bar, lineup 7 + verdict 5, roster, compare 8 + mix 4; phone: one column */
+:root{color-scheme:light dark;
+--plane:light-dark(#f4f5f7,#0d0f13);--card:light-dark(#ffffff,#16191f);--ink:light-dark(#15181d,#eceef1);--ink2:light-dark(#5d6470,#9aa1ad);
+--line:light-dark(#e3e6eb,#2a2f38);--soft:light-dark(#f1f3f6,#1e222a);--track:light-dark(#eceef2,#262b34);
+--bar:light-dark(#2370cd,#338ced);--neg:light-dark(#d23c3d,#eb6263);--accent:#c8102e;--good:light-dark(#0b6e1d,#53c556);
+--l0:light-dark(#257de0,#338ced);--l1:light-dark(#f47230,#e76624);--l2:light-dark(#00b894,#00a888);--l3:light-dark(#f2a600,#d28e05);--l4:light-dark(#ee7fac,#e24d8b);--l5:light-dark(#6a4ce2,#9887ef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--plane);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;letter-spacing:-.015em;line-height:1.15}
+h1{font-size:30px;font-weight:700}h2{font-size:22px;font-weight:650}h3{font-size:16px;font-weight:600}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:flex-end;padding-top:26px}
+.purpose{color:var(--ink2);font-size:16px;max-width:68ch;margin-top:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:18px}
+.tabs a{color:var(--ink2);text-decoration:none;font-weight:500;padding:10px 12px;min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--soft);flex-wrap:wrap}
+.seg button{border:0;background:none;color:var(--ink2);font:inherit;font-weight:500;padding:6px 12px;border-radius:6px;min-height:36px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.poolbox{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:14px;padding-bottom:4px}
+main{padding:24px 0 40px}
+.view{display:none}.view.on{display:block}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card>h3{margin-bottom:4px}
+.hint{color:var(--ink2);font-size:13px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step{display:flex;flex-direction:column;gap:6px}
+.step label{font-size:13px;font-weight:600;color:var(--ink2)}
+.step label b{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--card);font-size:12px;align-items:center;justify-content:center;margin-right:6px}
+select,input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;width:100%}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px;margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sq{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
+.lab{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+table{border-collapse:collapse;width:100%}
+th{font-size:12px;font-weight:600;color:var(--ink2);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.spot{font-weight:700;width:3.2em}
+.pname{font-weight:600}
+.sub{color:var(--ink2);font-size:13px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:6px;width:32px;height:32px;cursor:pointer;font-size:16px;line-height:1}
+.iconbtn:hover{color:var(--ink);border-color:var(--ink2)}
+.verdict{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hero{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.unit{color:var(--ink2);font-size:14px}
+.rankline{margin:10px 0 16px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:14px}
+.bars{display:grid;gap:7px}
+.br{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.tr{position:relative;height:10px;background:var(--track);border-radius:3px}
+.tr i{position:absolute;top:0;bottom:0;border-radius:3px}
+.tr .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink2);opacity:.6}
+.tr .tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.notes{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:6px;font-size:14px}
+.notes li{display:flex;justify-content:space-between;gap:10px}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+.pt{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:3px 10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 12px;min-height:56px;font:inherit;cursor:pointer}
+.pt:hover{border-color:var(--ink2)}
+.pt .box{width:16px;height:16px;border:1.5px solid var(--ink2);border-radius:4px;grid-row:span 2}
+.pt .pname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--card))}
+.pt.on .box{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--card)}
+.pt .sub{grid-column:2 / 4}
+.pt .m{color:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer}
+.btn:hover{border-color:var(--ink2)}
+.btn.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.mix{display:grid;gap:10px}
+.mixrow{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:6px}
+.mixrow .labs{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px}
+.plist{display:grid;gap:2px;max-height:690px;overflow:auto;margin-top:10px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;text-align:left;border:0;border-radius:8px;background:none;color:var(--ink);padding:9px 10px;font:inherit;cursor:pointer;align-items:center}
+.pl:hover{background:var(--soft)}
+.pl.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+.pl .sub{grid-column:1}
+.pl .m{grid-row:span 2;color:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px;margin-top:16px}
+.tiles.t8{grid-template-columns:repeat(8,minmax(0,1fr))}.tiles.t6{grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);padding-top:16px;margin-top:14px}
+.tile b{display:block;font-size:20px;font-weight:650;letter-spacing:-.01em}.tile span{font-size:12px;color:var(--ink2)}
+.posbar{display:flex;height:24px;border-radius:5px;overflow:hidden;gap:2px;margin:8px 0 6px}
+.posbar div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;background:var(--bar)}
+.lfit{display:grid;gap:4px}
+.lfit button{display:grid;grid-template-columns:10.5em minmax(0,1fr) 3em;gap:10px;align-items:center;background:none;border:0;color:inherit;padding:5px 0;text-align:left;font:inherit;font-size:14px;cursor:pointer;border-radius:6px}
+.lfit button:hover{background:var(--soft)}
+.two{columns:2;column-gap:28px}.two .br{break-inside:avoid;margin-bottom:7px}
+.fig{position:relative;min-height:460px;flex:1}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Inter,system-ui,sans-serif}
+.lchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.lchips button{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.lchips button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.scroll{overflow-x:auto}
+.foot{color:var(--ink2);font-size:13px;margin-top:20px}
+.muted{color:var(--ink2)}
+.show-s{display:none}
+@media(max-width:960px){.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.ctl .s3{grid-column:span 6}.two{columns:1}}
+@media(max-width:960px){.tiles.t8{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles.t6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.ctl .s3{grid-column:span 12}.hero{font-size:46px}.br{grid-template-columns:7.5em minmax(0,1fr) 3em}.lfit button{grid-template-columns:8.5em minmax(0,1fr) 2.6em}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}td,th{padding:9px 6px}.hide-s{display:none}.show-s{display:block}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Wizards lineup lab</h1>
+        <p class="purpose">Which Wizards five-man units fit each moment of a game? Every 2025-26 Wizard gets a playing-role label from a k-means model, and any lineup gets a projected net rating for the situation and opponent you pick.</p>
+      </div>
+      <div class="poolbox"><span>Role labels</span><div class="seg" id="pool"><button data-v="league">League model</button><button data-v="local">Wizards-only</button></div></div>
+    </div>
+    <nav class="tabs" id="nav"><a href="#lab" data-v="lab">Lineup lab</a><a href="#players" data-v="players">Players</a><a href="#labels" data-v="labels">Role labels</a><a href="#depth" data-v="depth">Depth chart</a><a href="#model" data-v="model">Method</a></nav>
+  </div>
+</header>
+<main><div class="wrap">
+
+<section class="view" id="v-lab">
+  <div class="card g ctl" style="margin-bottom:16px">
+    <div class="step s3"><label for="sit"><b>1</b>Game situation</label><select id="sit"></select><span class="hint" id="sitnote"></span></div>
+    <div class="step s3"><label for="opp"><b>2</b>Opponent style</label><select id="opp"></select><span class="hint" id="oppnote"></span></div>
+    <div class="step s3"><label for="preset"><b>3</b>Lineup</label><select id="preset"></select><span class="hint">Or tick players in the rotation below.</span></div>
+    <div class="step s3"><label for="dev">Development weight <span class="muted" id="devv" style="font-weight:500"></span></label><input type="range" id="dev" min="0" max="1.5" step="0.1"><span class="hint">Bonus per player 21 or younger, for rebuild minutes.</span></div>
+  </div>
+  <div class="g">
+    <div class="card s7">
+      <div class="ch"><h3>The lineup</h3><span class="hint">Spots 1–5 assigned by the Hungarian algorithm on Basketball Reference position minutes</span></div>
+      <div class="scroll"><table id="ltab"></table></div>
+      <div id="lprof"></div>
+    </div>
+    <div class="card s5">
+      <h3>Projected net rating</h3>
+      <div class="verdict" style="margin-top:8px"><span class="hero" id="vnum">–</span><span class="unit">points per 100 possessions<br>vs an average NBA lineup</span></div>
+      <div class="rankline" id="vrank"></div>
+      <div class="ch" style="margin-bottom:8px"><span class="hint">What moves the number</span><span class="hint">− hurts · helps +</span></div>
+      <div class="bars" id="contrib"></div>
+      <ul class="notes" id="notes"></ul>
+    </div>
+    <div class="card s12">
+      <div class="ch"><h3>Rotation</h3><span class="hint">19 Wizards with 300+ minutes. Tick five; a sixth replaces the first one picked.</span></div>
+      <div class="roster" id="roster"></div>
+    </div>
+    <div class="card s8">
+      <div class="ch"><h3>Lineup styles for this situation</h3><span class="hint">Best-scoring lineup that fits each style</span></div>
+      <div class="scroll"><table id="ptab"></table></div>
+    </div>
+    <div class="card s4">
+      <h3>Best role mix</h3>
+      <p class="hint" style="margin-bottom:12px">Which five labels fit together here, with talent held at league average.</p>
+      <div class="mix" id="mix"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-players">
+  <div class="g">
+    <div class="card s3"><input type="search" id="q" placeholder="Search Wizards" aria-label="Search Wizards players"><div class="plist" id="plist"></div></div>
+    <div class="s9" style="grid-column:span 9;display:grid;gap:16px;align-content:start" id="pcard"></div>
+  </div>
+</section>
+
+<section class="view" id="v-labels">
+  <div class="lchips" id="lchips"></div>
+  <div class="g">
+    <div class="card s6" id="lcard"></div>
+    <div class="card s6" style="display:flex;flex-direction:column"><div class="ch"><h3>Style map</h3><span class="hint">379 league players on the two main style axes (PCA)</span></div><div class="fig"><svg id="map" role="img" aria-label="League players plotted by playing style; the selected label is highlighted"></svg></div><p class="hint" style="margin-top:8px">Coloured dots have the selected label; ringed dots are Wizards.</p></div>
+  </div>
+</section>
+
+<section class="view" id="v-depth">
+  <div class="g">
+    <div class="card s12"><div class="ch"><h3>Offensive depth chart</h3><span class="hint">Wizards minutes × Basketball Reference share of minutes at each spot · start rate = starts ÷ (games + 5)</span></div><div class="scroll"><table id="dtab"></table></div></div>
+    <div class="card s7"><div class="ch"><h3>Roster balance</h3><span class="hint">Share of Wizards minutes by label · tick = league share</span></div><div class="bars" id="balance"></div></div>
+    <div class="card s5"><h3>Reading it</h3><p class="hint" style="margin-top:6px;font-size:14px;line-height:1.6">A player can appear at more than one spot: the chart ranks minutes actually played there, which is the team's minutes-based slotting baseline. Labels say how a player plays; the spot says where. The balance chart shows surpluses (more minutes than an average team gives that role) and holes (fewer).</p><p class="hint" style="margin-top:10px;font-size:14px;line-height:1.6" id="balnote"></p></div>
+  </div>
+</section>
+
+<section class="view" id="v-model"><div class="g" id="modelbody"></div></section>
+
+<p class="foot">Data: Basketball Reference 2025-26 regular season, pulled Nov 30, 2026 · Aggie Sports Analytics, Wizards project.</p>
+</div></main>
+
+<script src="engine.js"></script>
+<script>
+{
+const SLOT = ["PG", "SG", "SF", "PF", "C"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 1) => (v > 0.049 ? "+" : v < -0.049 ? "−" : "") + Math.abs(v).toFixed(d);
+let M, E, LIDX = {};
+const st = { view: "lab", pool: "league", sit: "start", opp: -1, dev: 0, ids: [], pid: null, lab: 0, q: "", preset: "actual" };
+try { Object.assign(st, JSON.parse(localStorage.getItem("wizlab2") || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem("wizlab2", JSON.stringify({ pool: st.pool, sit: st.sit, opp: st.opp, dev: st.dev, ids: st.ids })); } catch (e) {} };
+const U = p => st.pool === "league" ? p.U_league : p.U_local;
+const order = u => u.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
+const lname = i => M.labels[i].name;
+const col = i => `var(--l${i})`;
+const labI = p => order(U(p))[0][1];
+const tag = i => `<span class="lab"><span class="sq" style="background:${col(i)}"></span>${esc(lname(i))}</span>`;
+const oppObj = () => M.opponents.find(o => o.id === st.opp) || M.opponents[0];
+const last = n => { const w = n.split(" ").filter(x => !/^(Jr\.?|Sr\.?|II|III|IV)$/.test(x)); return w[w.length - 1]; };
+const div = (label, v, max, tick) => { const w = Math.min(50, Math.abs(v) / max * 50); return `<div class="br"><span>${label}</span><span class="tr"><span class="mid"></span><i style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:${v >= 0 ? "var(--bar)" : "var(--neg)"}"></i>${tick != null ? `<span class="tick" style="left:calc(${50 + Math.max(-50, Math.min(50, tick / max * 50))}% - 1px)"></span>` : ""}</span><span class="num">${fmt(v)}</span></div>`; };
+const pct = (label, v) => `<div class="br"><span>${label}</span><span class="tr"><i style="left:0;width:${v}%;background:var(--bar)"></i></span><span class="num">${Math.round(v)}</span></div>`;
+
+/* ---------- Lineup lab ---------- */
+const cache = {};
+const results = () => { const k = `${st.sit}|${st.opp}|${st.dev}`; return cache[k] || (cache[k] = E.search(st.sit, oppObj(), st.dev)); };
+function renderLab() {
+  const R = results(), o = oppObj(), ab = Object.fromEntries(M.teams.map(t => [t.team, t.abbr]));
+  $("sit").innerHTML = Object.entries(M.situations).map(([k, v]) => `<option value="${k}" ${k === st.sit ? "selected" : ""}>${esc(v.name)}</option>`).join("");
+  $("sitnote").textContent = M.situations[st.sit].note;
+  $("opp").innerHTML = M.opponents.map(x => `<option value="${x.id}" ${x.id === st.opp ? "selected" : ""}>${esc(x.name)}</option>`).join("");
+  $("oppnote").textContent = o.id === -1 ? "No opponent adjustment." : o.teams.map(t => ab[t]).join(", ");
+  const presetOpts = [["actual", "Most-used starters"], ...Object.entries(M.presets).filter(([k]) => R[k])];
+  if (!presetOpts.some(([k]) => k === st.preset)) st.preset = "custom";
+  $("preset").innerHTML = presetOpts.map(([k, v]) => `<option value="${k}" ${k === st.preset ? "selected" : ""}>${esc(v)}</option>`).join("") + `<option value="custom" ${st.preset === "custom" ? "selected" : ""}>Custom (your picks)</option>`;
+  $("dev").value = st.dev; $("devv").textContent = st.dev ? `+${(+st.dev).toFixed(1)} per young player` : "off";
+  $("roster").innerHTML = M.wizards.filter(p => p.rot).map(p => `<button class="pt ${st.ids.includes(p.id) ? "on" : ""}" data-id="${esc(p.id)}" aria-pressed="${st.ids.includes(p.id)}"><span class="box"></span><span class="pname">${esc(p.name)}</span><span class="m">${p.mp.toLocaleString()} min</span><span class="sub">${tag(labI(p))}</span></button>`).join("");
+  if (st.ids.length === 5) {
+    const a = E.analyse(st.ids), sc = E.score(a, st.sit, o, st.dev), v = sc.total;
+    const rows = a.ps.map((p, i) => ({ p, s: a.slot[i] })).sort((x, y) => x.s - y.s);
+    $("ltab").innerHTML = `<thead><tr><th>Spot</th><th>Player</th><th class="hide-s">Role label</th><th class="num">Min at spot</th><th></th></tr></thead><tbody>${rows.map(({ p, s }) => `<tr><td class="spot">${SLOT[s]}</td><td><div class="pname">${esc(p.name)}</div><div class="sub">#${esc(p.num ?? "–")} · ${esc(p.ht ?? "")} · age ${p.age}</div><div class="sub show-s">${tag(labI(p))}</div></td><td class="hide-s">${tag(labI(p))}<div class="sub">${Math.round(order(U(p))[0][0] * 100)}% fit</div></td><td class="num" style="${p.pcts[s] < 25 ? "color:var(--neg)" : ""}">${p.pcts[s]}%</td><td class="num"><button class="iconbtn" data-rm="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">×</button></td></tr>`).join("")}</tbody>`;
+    const f = a.f;
+    $("lprof").innerHTML = `<div class="tiles t6">${[["Avg position", f.size.toFixed(2), "1 = PG, 5 = C"], ["Shooting", Math.round(f.shooting), "avg percentile"], ["Perimeter D", Math.round(f.perimeter_d), "avg percentile"], ["Rebounding", Math.round(f.rebounding), "avg percentile"], ["Rim protection", Math.round(f.rim_protection), "best two"], ["Avg age", a.avgAge.toFixed(1), "years"]].map(([k, v, h]) => `<div class="tile" title="${h}"><b>${v}</b><span>${k}</span></div>`).join("")}</div>`;
+    $("vnum").textContent = fmt(v);
+    const rank = (R.all.findIndex(x => x <= v + 1e-9) + 1) || R.all.length;
+    $("vrank").innerHTML = `Ranks <b>${rank.toLocaleString()}</b> of ${R.all.length.toLocaleString()} possible Wizards lineups for <b>${esc(M.situations[st.sit].name.toLowerCase())}</b>${o.id === -1 ? "" : ` vs <b>${esc(o.name)}</b>`}.`;
+    const cr = M.lineup_feats.map(k => [M.lineup_labels[k].replace(" (sum of shrunk BPM)", "").replace(" (avg position)", ""), sc.contrib[k]]).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]));
+    const mx = Math.max(3, ...cr.map(r => Math.abs(r[1])));
+    $("contrib").innerHTML = cr.map(([l, c]) => div(esc(l), c, mx)).join("");
+    const ns = a.notes.filter(n => Math.abs(n[1]) >= 0.05);
+    $("notes").innerHTML = ns.map(([t, p]) => `<li><span>${esc(t)}</span><span class="num" style="color:var(--neg)">${fmt(p)}</span></li>`).join("") + (sc.devB ? `<li><span>Development bonus (${a.young} young)</span><span class="num" style="color:var(--good)">${fmt(sc.devB)}</span></li>` : "") + (ns.length ? "" : `<li><span>No fit problems flagged</span><span class="num">0.0</span></li>`);
+  } else {
+    $("ltab").innerHTML = `<tbody>${st.ids.map(i => E.byId[i]).map(p => `<tr><td class="spot">–</td><td class="pname">${esc(p.name)}</td><td class="num"><button class="iconbtn" data-rm="${esc(p.id)}" aria-label="Remove">×</button></td></tr>`).join("")}<tr><td colspan="3" class="muted">Pick ${5 - st.ids.length} more from the rotation below to score this lineup.</td></tr></tbody>`;
+    $("lprof").innerHTML = ""; $("vnum").textContent = "–"; $("vrank").textContent = "Needs five players."; $("contrib").innerHTML = ""; $("notes").innerHTML = "";
+  }
+  $("ptab").innerHTML = `<thead><tr><th>Style</th><th class="hide-s">Players</th><th class="num">Net</th><th class="num hide-s">Size</th><th class="num hide-s">Shooting</th><th class="num hide-s">Perim. D</th><th></th></tr></thead><tbody>${Object.entries(M.presets).filter(([k]) => R[k]).map(([k, nm]) => { const x = R[k]; return `<tr><td class="pname">${esc(nm.replace(" (avg age 21 or under)", ""))}</td><td class="hide-s sub">${x.a.ps.map(p => esc(last(p.name))).join(", ")}</td><td class="num"><b>${fmt(x.s.total)}</b></td><td class="num hide-s">${x.a.f.size.toFixed(2)}</td><td class="num hide-s">${Math.round(x.a.f.shooting)}</td><td class="num hide-s">${Math.round(x.a.f.perimeter_d)}</td><td class="num"><button class="btn" data-load="${k}">Load</button></td></tr>`; }).join("")}</tbody>`;
+  $("mix").innerHTML = (M.best_labels[`${st.sit}|${st.opp}`] || []).map((m, i) => `<div class="mixrow"><div class="ch" style="margin:0"><b>Option ${i + 1}</b><span class="hint">fit ${fmt(m.score)}</span></div><div class="labs">${m.labels.map(n => tag(LIDX[n])).join("")}</div></div>`).join("");
+}
+
+/* ---------- Players ---------- */
+function renderPlayers() {
+  if (!st.pid || !E.byId[st.pid]) st.pid = M.wizards[0].id;
+  const list = M.wizards.filter(p => p.name.toLowerCase().includes(st.q.toLowerCase()));
+  $("plist").innerHTML = list.map(p => `<button class="pl ${p.id === st.pid ? "on" : ""}" data-id="${esc(p.id)}"><span class="pname">${esc(p.name)}</span><span class="m">${p.mp.toLocaleString()}</span><span class="sub">${tag(labI(p))}</span></button>`).join("") || `<p class="hint" style="padding:10px">No match</p>`;
+  const p = E.byId[st.pid], o = order(U(p)), b = p.box, i0 = M.wizards.indexOf(p), li = o[0][1];
+  const cen = st.pool === "league" ? M.labels[li].centroid : M.labels[li].centroid_local;
+  const z = M.style.map((k, i) => [k, (p.style[k] - M.scaler_mean[i]) / M.scaler_scale[i]]);
+  const pc = (x, d = 1) => x == null ? "–" : (x * 100).toFixed(d);
+  $("pcard").innerHTML = `
+  <div class="card"><div class="ch" style="margin:0;align-items:center"><div><h2>${esc(p.name)}</h2><div class="sub" style="margin-top:4px;font-size:14px">#${esc(p.num ?? "–")} · ${esc(p.pos)} · ${esc(p.ht ?? "")}${p.wt ? ", " + p.wt + " lb" : ""} · age ${p.age} · ${p.g} games, ${p.gs} starts · ${p.mp.toLocaleString()} Wizards minutes${p.mp < 300 ? " · small sample" : ""}</div></div>
+   <div style="display:flex;gap:6px"><button class="btn" data-step="-1" aria-label="Previous player">‹ Prev</button><button class="btn" data-step="1" aria-label="Next player">Next ›</button></div></div></div>
+  <div class="g">
+   <div class="card s6"><h3>Role labels</h3><p class="hint" style="margin-bottom:12px">Primary <b style="color:var(--ink)">${esc(lname(li))}</b> (${Math.round(o[0][0] * 100)}%)${o[1][0] >= .25 ? `, secondary <b style="color:var(--ink)">${esc(lname(o[1][1]))}</b> (${Math.round(o[1][0] * 100)}%)` : ", no secondary"}</p>
+    <div class="lfit">${o.map(([v, i]) => `<button data-lab="${i}" title="See all ${esc(lname(i))}s"><span>${tag(i)}</span><span class="tr"><i style="left:0;width:${v * 100}%;background:var(--bar)"></i></span><span class="num">${Math.round(v * 100)}%</span></button>`).join("")}</div>
+    <p class="hint" style="margin-top:10px">Fit = fuzzy membership in each k-means cluster. Click a label to browse it.</p></div>
+   <div class="card s6"><h3>Skill ratings</h3><p class="hint" style="margin-bottom:12px">Percentile among 379 league players</p><div class="bars">${M.skills.map(k => pct(esc(M.skill_labels[k]), p.skills[k])).join("")}</div></div>
+   <div class="card s12"><div class="ch" style="margin-bottom:0"><h3>Where he plays</h3><span class="hint">Share of Wizards minutes by spot · BBRef baseline label ${p.pos_est.toFixed(2)} on the 1–5 scale</span></div>
+    <div class="posbar">${p.pcts.map((v, i) => v ? `<div style="flex:${v};opacity:${.45 + v / 180}">${v >= 16 ? SLOT[i] + " " + v + "%" : v >= 7 ? SLOT[i] : ""}</div>` : "").join("")}</div>
+    <div class="tiles t8">${[["Pts / 36", b.pts36], ["Ast / 36", b.ast36], ["Reb / 36", b.trb36], ["Usage", b.usg], ["TS%", pc(b.ts)], ["3P%", pc(b.fg3)], ["BPM", b.bpm], ["On-off", b.onoff]].map(([k, v]) => `<div class="tile"><b>${esc(v ?? "–")}</b><span>${k}</span></div>`).join("")}</div></div>
+   <div class="card s12"><div class="ch"><h3>Why ${esc(lname(li))}?</h3><span class="hint">Bar = ${esc(last(p.name))} vs league average (z-score) · tick = centre of the ${esc(lname(li))} cluster</span></div>
+    <div class="two">${z.map(([k, v]) => div(esc(M.style_labels[k].replace(" (1=PG, 5=C)", "")), v, 3, cen[k])).join("")}</div></div>
+  </div>`;
+}
+
+/* ---------- Labels ---------- */
+function drawMap() {
+  const s = $("map"), W = s.clientWidth, H = s.clientHeight; if (!W || !M) return;
+  const all = M.league.concat(M.wizards), xs = all.map(p => p.x), ys = all.map(p => p.y), m = 16;
+  const [a, b, c, d] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const X = x => m + (x - a) / (b - a) * (W - 2 * m), Y = y => H - m - 18 - (y - c) / (d - c) * (H - 2 * m - 18);
+  const off = M.league.filter(p => p.U.indexOf(Math.max(...p.U)) !== st.lab), on = M.league.filter(p => p.U.indexOf(Math.max(...p.U)) === st.lab);
+  let g = `<line x1="${m}" x2="${W - m}" y1="${H - 14}" y2="${H - 14}" stroke="var(--line)"/><text x="${m}" y="${H - 1}" font-size="12" fill="var(--ink2)">Guard-like</text><text x="${W - m}" y="${H - 1}" font-size="12" text-anchor="end" fill="var(--ink2)">Big-like</text>`;
+  g += off.map(p => `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3" fill="var(--ink2)" opacity=".18"><title>${esc(p.n)} · ${esc(lname(p.U.indexOf(Math.max(...p.U))))}</title></circle>`).join("");
+  g += on.map(p => `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4" fill="${col(st.lab)}" stroke="var(--card)" stroke-width="1.5"><title>${esc(p.n)} · ${esc(p.tm || p.t)}</title></circle>`).join("");
+  const placed = [];
+  g += M.wizards.filter(p => p.rot).map(p => { const mine = labI(p) === st.lab, x = X(p.x), y = Y(p.y);
+    let lbl = "";
+    if (mine && W > 420) { const nm = last(p.name), w = nm.length * 7 + 4; let ly = y + 4;
+      for (const dy of [0, -15, 15, -30, 30]) { const yy = y + 4 + dy; if (!placed.some(q => Math.abs(q[1] - yy) < 14 && x + 9 < q[0] + q[2] && q[0] < x + 9 + w)) { ly = yy; placed.push([x + 9, yy, w]); lbl = `<text x="${x + 9}" y="${ly}" font-size="12" font-weight="600" fill="var(--ink)" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">${esc(nm)}</text>`; break; } } }
+    return `<circle cx="${x}" cy="${y}" r="5.5" fill="${mine ? col(st.lab) : "var(--card)"}" stroke="var(--ink)" stroke-width="1.5"><title>${esc(p.name)} · ${esc(lname(labI(p)))}</title></circle>${lbl}`; }).join("");
+  s.innerHTML = g;
+}
+function renderLabels() {
+  const L = M.labels[st.lab], cen = st.pool === "league" ? L.centroid : L.centroid_local;
+  $("lchips").innerHTML = `<div class="seg" style="flex-wrap:wrap">${M.labels.map((l, i) => `<button class="${i === st.lab ? "on" : ""}" data-i="${i}"><span class="lab"><span class="sq" style="background:${col(i)}"></span>${esc(l.name)}</span></button>`).join("")}</div>`;
+  const wz = M.wizards.map(p => [p, U(p)[st.lab]]).filter(x => x[1] >= .1).sort((x, y) => y[1] - x[1]).slice(0, 8);
+  const defs = M.style.map(k => [k, cen[k]]).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).slice(0, 7);
+  $("lcard").innerHTML = `<div class="ch" style="margin-bottom:6px"><h2>${tag(st.lab)}</h2><div style="display:flex;gap:6px"><button class="btn" data-lstep="-1" aria-label="Previous label">‹</button><button class="btn" data-lstep="1" aria-label="Next label">›</button></div></div>
+   <p style="font-size:15px;line-height:1.6">${esc(L.desc)}</p><p class="hint" style="margin-top:6px">${L.n} of 379 league players</p>
+   <h3 style="margin:20px 0 10px">What defines it <span class="hint" style="font-weight:400">· cluster centre vs league average, z</span></h3>
+   <div class="bars">${defs.map(([k, v]) => div(esc(M.style_labels[k].replace(" (1=PG, 5=C)", "")), v, 2.5)).join("")}</div>
+   <h3 style="margin:20px 0 6px">Clearest league examples</h3><p class="muted">${L.archetypes.map(esc).join(" · ")}</p>
+   <h3 style="margin:20px 0 8px">Wizards with this label</h3>
+   <div class="lfit">${wz.map(([p, v]) => `<button data-id="${esc(p.id)}"><span class="pname">${esc(p.name)}</span><span class="tr"><i style="left:0;width:${v * 100}%;background:var(--bar)"></i></span><span class="num">${Math.round(v * 100)}%</span></button>`).join("") || `<p class="hint">No Wizard fits this label above 10%.</p>`}</div>`;
+  drawMap();
+}
+
+/* ---------- Depth ---------- */
+function renderDepth() {
+  const ps = M.wizards.filter(p => p.mp >= 100);
+  const cols = SLOT.map((_, s) => ps.map(p => [p, Math.round(p.mp * p.pcts[s] / 100)]).filter(x => x[1] >= 40).sort((a, b) => b[1] - a[1]).slice(0, 4));
+  $("dtab").innerHTML = `<thead><tr><th></th>${SLOT.map((s, i) => `<th>${i + 1} · ${s}</th>`).join("")}</tr></thead><tbody>${["Starter", "2nd", "3rd", "4th"].map((r, j) => `<tr><td class="pname" style="width:5em">${r}</td>${cols.map(c => { const x = c[j]; if (!x) return "<td></td>"; const [p, m] = x; return `<td style="min-width:10em"><div class="pname">${esc(p.name)}</div><div class="sub">${m.toLocaleString()} min · ${Math.round(p.start_rate * 100)}% starts</div><div class="sub" style="margin-top:2px">${tag(labI(p))}</div></td>`; }).join("")}</tr>`).join("")}</tbody>`;
+  const tot = ps.reduce((t, p) => t + p.mp, 0), lg = M.labels.map((_, i) => M.league.reduce((t, p) => t + p.mp * p.U[i], 0)), lt = lg.reduce((t, x) => t + x, 0);
+  const rows = M.labels.map((l, i) => { const w = ps.reduce((t, p) => t + p.mp * U(p)[i], 0) / tot * 100, g = lg[i] / lt * 100; return { i, w, g, d: w - g }; });
+  $("balance").innerHTML = rows.map(r => `<div class="br" style="grid-template-columns:10.5em minmax(0,1fr) 6.5em"><span>${tag(r.i)}</span><span class="tr"><i style="left:0;width:${r.w * 2.5}%;background:var(--bar)"></i><span class="tick" style="left:${r.g * 2.5}%"></span></span><span class="num">${r.w.toFixed(0)}% <span style="color:${r.d > 2 ? "var(--good)" : r.d < -2 ? "var(--neg)" : "var(--ink2)"}">${fmt(r.d, 0)}</span></span></div>`).join("");
+  const hole = rows.reduce((a, b) => b.d < a.d ? b : a), sur = rows.reduce((a, b) => b.d > a.d ? b : a);
+  $("balnote").innerHTML = `Biggest surplus: <b style="color:var(--ink)">${esc(lname(sur.i))}</b> (${fmt(sur.d, 0)} pts of minutes). Biggest hole: <b style="color:var(--ink)">${esc(lname(hole.i))}</b> (${fmt(hole.d, 0)}).`;
+}
+
+/* ---------- Method ---------- */
+function renderModel() {
+  const m = M.meta, tb = (h, r) => `<div class="scroll"><table><thead><tr>${h.map(x => `<th class="${x.n ? "num" : ""}">${x.t}</th>`).join("")}</tr></thead><tbody>${r}</tbody></table></div>`;
+  $("modelbody").innerHTML = `
+  <div class="card s4"><h3>1 · Role labels</h3><p class="hint" style="margin:6px 0 12px;font-size:14px;line-height:1.6">k-means on 15 z-scored style stats (shot profile, usage, passing, rebounding, rim protection, BBRef position) for ${esc(m.league_pool)}. k from 6–8, picked by silhouette and bootstrap stability:</p>
+   ${tb([{ t: "k" }, { t: "Silhouette", n: 1 }, { t: "Stability", n: 1 }], m.k_diag.map(r => `<tr><td>${r.k}${r.k === m.k ? " ✓" : ""}</td><td class="num">${r.silhouette.toFixed(3)}</td><td class="num">${r.stability.toFixed(3)}</td></tr>`).join(""))}
+   <p class="hint" style="margin-top:12px;font-size:14px;line-height:1.6">Fit % = fuzzy c-means membership. Secondary label shown at 25%+. The Wizards-only model reclusters the 19 rotation players (silhouette ${m.sil_wizards}) and matches clusters to league labels with the Hungarian algorithm. Wizards are labelled from their Wizards-only stats.</p>
+   <button class="btn pri" id="copycsv" style="margin-top:14px">Copy labels as CSV</button> <span class="hint" id="copied"></span></div>
+  <div class="card s4"><h3>2 · Lineup score</h3><p class="hint" style="margin:6px 0 12px;font-size:14px;line-height:1.6">Ridge regression of team net rating on each team's minutes-weighted skill profile (30 teams, leave-one-out R² ${m.ridge_loo_r2}; predicts the Wizards at ${m.wiz_pred_net} vs −11.8 actual), blended 50/50 with basketball priors.</p>
+   ${tb([{ t: "Feature" }, { t: "Learned", n: 1 }, { t: "Used", n: 1 }], M.lineup_feats.map(k => `<tr><td>${esc(M.lineup_labels[k].replace(" (sum of shrunk BPM)", "").replace(" (avg position)", ""))}</td><td class="num">${M.learned_w[k].toFixed(3)}</td><td class="num"><b>${M.base_w[k].toFixed(3)}</b></td></tr>`).join(""))}
+   <p class="hint" style="margin-top:12px;font-size:14px;line-height:1.6">Then situation multipliers, opponent multipliers from the opponent cluster centre, and fit penalties (no ball handler, under two shooters, no rim protector, too many high-usage players, players off their usual spot).</p></div>
+  <div class="card s4"><h3>3 · Opponent styles</h3><p class="hint" style="margin:6px 0 12px;font-size:14px;line-height:1.6">k-means on 10 team style stats, k = ${m.team_k} (silhouette ${m.team_sil}: a loose fit, so read these as tendencies).</p>
+   ${tb([{ t: "Style" }, { t: "Teams" }], M.opponents.slice(1).map(o => `<tr><td class="pname">${esc(o.name)}</td><td class="sub">${o.teams.map(t => esc(M.teams.find(x => x.team === t).abbr)).join(", ")}</td></tr>`).join(""))}
+   <h3 style="margin-top:18px">Limits</h3><p class="hint" style="margin-top:6px;font-size:14px;line-height:1.6">Box score and play-by-play only: defensive roles are inferred from steals, blocks, rebounds and DBPM. Lineup scores are model estimates; Basketball Reference no longer serves 5-man lineup results. Players under 300 Wizards minutes are labelled but left out of the lineup tester.</p></div>`;
+  $("copycsv").onclick = () => {
+    const h = "player_id_bbref,player_name,season,minutes,role_1,p1,role_2,p2,bbref_position_label,model_version";
+    const rows = M.wizards.map(p => { const o = order(U(p)); return [p.id, `"${p.name}"`, "2025-26", p.mp, lname(o[0][1]), o[0][0].toFixed(2), o[1][0] >= .25 ? lname(o[1][1]) : "", o[1][0] >= .25 ? o[1][0].toFixed(2) : "", p.pos_est, st.pool === "league" ? "v2-kmeans-league" : "v2-kmeans-wizards"].join(","); });
+    navigator.clipboard.writeText([h, ...rows].join("\n")).then(() => $("copied").textContent = `Copied ${rows.length} rows`, () => $("copied").textContent = "Copy was blocked by the browser");
+  };
+}
+
+/* ---------- routing + events ---------- */
+const VIEWS = { lab: renderLab, players: renderPlayers, labels: renderLabels, depth: renderDepth, model: renderModel };
+function render() {
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + st.view));
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === st.view));
+  document.querySelectorAll("#pool button").forEach(c => c.classList.toggle("on", c.dataset.v === st.pool));
+  VIEWS[st.view](); save();
+}
+function route() { const h = location.hash.slice(1); st.view = VIEWS[h] ? h : "lab"; render(); }
+function loadPreset(k) { st.preset = k; st.ids = k === "actual" ? [...M.starters] : [...results()[k].a.ids]; render(); }
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  const d = t.dataset;
+  if (t.parentElement.id === "pool") { st.pool = d.v; render(); }
+  else if (d.load) loadPreset(d.load);
+  else if (d.rm) { st.ids = st.ids.filter(x => x !== d.rm); st.preset = "custom"; render(); }
+  else if (t.classList.contains("pt")) { const id = d.id; if (st.ids.includes(id)) st.ids = st.ids.filter(x => x !== id); else st.ids = st.ids.length < 5 ? [...st.ids, id] : [...st.ids.slice(1), id]; st.preset = "custom"; render(); }
+  else if (t.classList.contains("pl")) { st.pid = d.id; renderPlayers(); }
+  else if (d.step) { const W = M.wizards, i = W.indexOf(E.byId[st.pid]); st.pid = W[(i + +d.step + W.length) % W.length].id; renderPlayers(); }
+  else if (d.lab != null && d.lab !== "") { st.lab = +d.lab; location.hash = "labels"; }
+  else if (d.i != null) { st.lab = +d.i; renderLabels(); }
+  else if (d.lstep) { st.lab = (st.lab + +d.lstep + M.labels.length) % M.labels.length; renderLabels(); }
+  else if (d.id && t.closest("#lcard")) { st.pid = d.id; location.hash = "players"; }
+});
+$("sit").onchange = e => { st.sit = e.target.value; if (st.preset !== "custom" && st.preset !== "actual") loadPreset(st.preset); else render(); };
+$("opp").onchange = e => { st.opp = +e.target.value; if (st.preset !== "custom" && st.preset !== "actual") loadPreset(st.preset); else render(); };
+$("preset").onchange = e => { if (e.target.value !== "custom") loadPreset(e.target.value); };
+$("dev").oninput = e => { st.dev = +e.target.value; render(); };
+$("q").oninput = e => { st.q = e.target.value; renderPlayers(); };
+window.addEventListener("hashchange", route);
+fetch("model.json").then(r => r.json()).then(j => {
+  M = j; E = Engine(M); M.labels.forEach((l, i) => LIDX[l.name] = i);
+  if (!st.ids || st.ids.length !== 5 || !st.ids.every(i => E.byId[i] && E.byId[i].rot)) { st.ids = [...M.starters]; st.preset = "actual"; }
+  else st.preset = [...st.ids].sort().join() === [...M.starters].sort().join() ? "actual" : "custom";
+  if (!M.situations[st.sit]) st.sit = "start";
+  const mapRO = new ResizeObserver(drawMap); mapRO.observe($("map"));
+  route();
+}).catch(() => { document.querySelector("main .wrap").insertAdjacentHTML("afterbegin", `<div class="card">The model data didn't load. Reload the page to try again.</div>`); });
+}
+</script>
+</body>
+</html>

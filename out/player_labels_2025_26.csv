@@ -1,0 +1,426 @@
+player_id_bbref,player_name,season,minutes,role_1,p1,role_2,p2,bbref_position_label,pool,model_version
+thompam01,Amen Thompson,2025-26,2953,Defensive Forward,0.43,,,1.18,league,v2-kmeans
+duranke01,Kevin Durant,2025-26,2840,Shot Creator,0.68,,,2.76,league,v2-kmeans
+banede01,Desmond Bane,2025-26,2756,Lead Guard,0.47,Shooting Wing,0.27,2.27,league,v2-kmeans
+camarto01,Toumani Camara,2025-26,2731,Shooting Wing,0.52,Defensive Forward,0.27,4.12,league,v2-kmeans
+smithja05,Jabari Smith Jr.,2025-26,2705,Big,0.57,,,4.02,league,v2-kmeans
+bridgmi01,Mikal Bridges,2025-26,2692,Defensive Forward,0.48,Shooting Wing,0.36,3.19,league,v2-kmeans
+barnesc01,Scottie Barnes,2025-26,2681,Big,0.43,Shot Creator,0.32,4.29,league,v2-kmeans
+maxeyty01,Tyrese Maxey,2025-26,2661,Lead Guard,0.9,,,1.03,league,v2-kmeans
+murraja01,Jamal Murray,2025-26,2652,Lead Guard,0.86,,,1.0,league,v2-kmeans
+whitede01,Derrick White,2025-26,2625,Lead Guard,0.65,,,1.82,league,v2-kmeans
+edgecvj01,VJ Edgecombe,2025-26,2623,Lead Guard,0.66,,,1.72,league,v2-kmeans
+randlju01,Julius Randle,2025-26,2610,Shot Creator,0.91,,,4.02,league,v2-kmeans
+ingrabr01,Brandon Ingram,2025-26,2604,Shot Creator,0.63,,,3.16,league,v2-kmeans
+alexani01,Nickeil Alexander-Walker,2025-26,2603,Shooting Wing,0.6,,,1.71,league,v2-kmeans
+brunsja01,Jalen Brunson,2025-26,2590,Lead Guard,0.77,,,1.04,league,v2-kmeans
+pritcpa01,Payton Pritchard,2025-26,2556,Lead Guard,0.85,,,1.0,league,v2-kmeans
+knuepko01,Kon Knueppel,2025-26,2551,Shooting Wing,0.89,,,2.59,league,v2-kmeans
+johnsja05,Jalen Johnson,2025-26,2532,Shot Creator,0.75,,,3.92,league,v2-kmeans
+daniedy01,Dyson Daniels,2025-26,2520,Defensive Forward,0.62,,,2.53,league,v2-kmeans
+banchpa01,Paolo Banchero,2025-26,2502,Shot Creator,0.83,,,4.05,league,v2-kmeans
+divindo01,Donte DiVincenzo,2025-26,2494,Shooting Wing,0.79,,,1.62,league,v2-kmeans
+brownja02,Jaylen Brown,2025-26,2443,Shot Creator,0.79,,,3.1,league,v2-kmeans
+hardeja01,James Harden,2025-26,2438,Lead Guard,0.64,,,1.56,league,v2-kmeans
+derozde01,DeMar DeRozan,2025-26,2406,Shot Creator,0.47,,,3.33,league,v2-kmeans
+sengual01,Alperen Şengün,2025-26,2398,Shot Creator,0.57,,,4.86,league,v2-kmeans
+bridgmi02,Miles Bridges,2025-26,2387,Big,0.59,,,3.99,league,v2-kmeans
+goberru01,Rudy Gobert,2025-26,2380,Center,0.93,,,5.0,league,v2-kmeans
+rolliry01,Ryan Rollins,2025-26,2376,Lead Guard,0.96,,,1.04,league,v2-kmeans
+adebaba01,Bam Adebayo,2025-26,2365,Big,0.79,,,4.79,league,v2-kmeans
+flaggco01,Cooper Flagg,2025-26,2344,Shot Creator,0.98,,,3.62,league,v2-kmeans
+mitchdo01,Donovan Mitchell,2025-26,2342,Lead Guard,0.77,,,2.1,league,v2-kmeans
+murphtr02,Trey Murphy III,2025-26,2341,Shooting Wing,0.52,,,2.79,league,v2-kmeans
+podzibr01,Brandin Podziemski,2025-26,2333,Shooting Wing,0.38,Lead Guard,0.31,2.35,league,v2-kmeans
+townska01,Karl-Anthony Towns,2025-26,2322,Big,0.57,,,5.0,league,v2-kmeans
+mcdanja02,Jaden McDaniels,2025-26,2316,Defensive Forward,0.48,Shooting Wing,0.31,3.1,league,v2-kmeans
+okongon01,Onyeka Okongwu,2025-26,2297,Big,0.96,,,4.97,league,v2-kmeans
+doncilu01,Luka Dončić,2025-26,2289,Lead Guard,0.48,Shot Creator,0.33,1.14,league,v2-kmeans
+cartewe01,Wendell Carter Jr.,2025-26,2288,Big,0.76,,,5.0,league,v2-kmeans
+gilleco01,Collin Gillespie,2025-26,2282,Lead Guard,0.78,,,1.12,league,v2-kmeans
+carrica01,Bub Carrington,2025-26,2271,Lead Guard,0.78,,,1.13,league,v2-kmeans
+greenaj01,A.J. Green,2025-26,2270,Shooting Wing,0.8,,,2.05,league,v2-kmeans
+champju02,Julian Champagnie,2025-26,2266,Shooting Wing,0.52,Defensive Forward,0.27,3.4,league,v2-kmeans
+jokicni01,Nikola Jokić,2025-26,2265,Shot Creator,0.45,,,5.0,league,v2-kmeans
+mccolcj01,CJ McCollum,2025-26,2264,Lead Guard,0.92,,,1.23,league,v2-kmeans
+gilgesh01,Shai Gilgeous-Alexander,2025-26,2259,Lead Guard,0.48,Shot Creator,0.31,1.0,league,v2-kmeans
+buzelma01,Matas Buzelis,2025-26,2248,Big,0.74,,,3.96,league,v2-kmeans
+beysa01,Saddiq Bey,2025-26,2246,Shooting Wing,0.41,Defensive Forward,0.25,3.44,league,v2-kmeans
+chrisma02,Max Christie,2025-26,2244,Shooting Wing,0.92,,,1.81,league,v2-kmeans
+foxde01,De'Aaron Fox,2025-26,2231,Lead Guard,0.99,,,1.01,league,v2-kmeans
+quickim01,Immanuel Quickley,2025-26,2231,Lead Guard,0.88,,,1.21,league,v2-kmeans
+dunnkr01,Kris Dunn,2025-26,2230,Defensive Forward,0.44,Shooting Wing,0.32,1.16,league,v2-kmeans
+anunoog01,OG Anunoby,2025-26,2224,Defensive Forward,0.77,,,3.94,league,v2-kmeans
+onealro01,Royce O'Neale,2025-26,2213,Shooting Wing,0.67,,,3.16,league,v2-kmeans
+grimequ01,Quentin Grimes,2025-26,2206,Shooting Wing,0.83,,,2.42,league,v2-kmeans
+avdijde01,Deni Avdija,2025-26,2199,Shot Creator,0.59,,,2.91,league,v2-kmeans
+marshna01,Naji Marshall,2025-26,2184,Defensive Forward,0.37,Shooting Wing,0.29,2.98,league,v2-kmeans
+cunnica01,Cade Cunningham,2025-26,2172,Lead Guard,0.67,,,1.17,league,v2-kmeans
+sheppre01,Reed Sheppard,2025-26,2147,Lead Guard,0.64,,,1.79,league,v2-kmeans
+bookede01,Devin Booker,2025-26,2146,Shot Creator,0.6,Lead Guard,0.3,2.39,league,v2-kmeans
+edwaran01,Anthony Edwards,2025-26,2137,Shot Creator,0.48,Lead Guard,0.43,2.35,league,v2-kmeans
+hardati02,Tim Hardaway Jr.,2025-26,2127,Shooting Wing,0.86,,,2.4,league,v2-kmeans
+jaqueja01,Jaime Jaquez Jr.,2025-26,2121,Shooting Wing,0.25,,,3.36,league,v2-kmeans
+robindu01,Duncan Robinson,2025-26,2113,Shooting Wing,0.86,,,2.44,league,v2-kmeans
+fearsje01,Jeremiah Fears,2025-26,2112,Lead Guard,0.92,,,1.08,league,v2-kmeans
+clingdo01,Donovan Clingan,2025-26,2094,Center,0.66,,,5.0,league,v2-kmeans
+leonaka01,Kawhi Leonard,2025-26,2085,Shot Creator,0.68,,,3.29,league,v2-kmeans
+mobleev01,Evan Mobley,2025-26,2074,Big,0.45,Center,0.39,4.65,league,v2-kmeans
+wiggian01,Andrew Wiggins,2025-26,2063,Shooting Wing,0.44,Defensive Forward,0.26,3.17,league,v2-kmeans
+laravja01,Jake LaRavia,2025-26,2061,Defensive Forward,0.96,,,3.36,league,v2-kmeans
+siakapa01,Pascal Siakam,2025-26,2057,Shot Creator,0.95,,,4.05,league,v2-kmeans
+wallaca01,Cason Wallace,2025-26,2046,Defensive Forward,0.55,,,1.94,league,v2-kmeans
+vassede01,Devin Vassell,2025-26,2044,Shooting Wing,0.81,,,2.15,league,v2-kmeans
+castlst01,Stephon Castle,2025-26,2038,Lead Guard,0.47,,,1.52,league,v2-kmeans
+queende01,Derik Queen,2025-26,2023,Big,0.49,,,4.84,league,v2-kmeans
+ballla01,LaMelo Ball,2025-26,2017,Lead Guard,0.78,,,1.06,league,v2-kmeans
+reidna01,Naz Reid,2025-26,2007,Big,0.8,,,4.55,league,v2-kmeans
+mitchda01,Davion Mitchell,2025-26,2000,Lead Guard,0.65,,,1.0,league,v2-kmeans
+brownbr01,Bruce Brown,2025-26,1998,Defensive Forward,0.77,,,1.74,league,v2-kmeans
+holmgch01,Chet Holmgren,2025-26,1997,Big,0.59,,,4.61,league,v2-kmeans
+hartjo01,Josh Hart,2025-26,1994,Shooting Wing,0.31,Defensive Forward,0.29,2.68,league,v2-kmeans
+jamesle01,LeBron James,2025-26,1989,Shot Creator,0.77,,,2.97,league,v2-kmeans
+baileac01,Ace Bailey,2025-26,1988,Shooting Wing,0.45,,,3.47,league,v2-kmeans
+barneha02,Harrison Barnes,2025-26,1986,Shooting Wing,0.47,Defensive Forward,0.36,4.04,league,v2-kmeans
+durenja01,Jalen Duren,2025-26,1976,Center,0.88,,,5.0,league,v2-kmeans
+millebr02,Brandon Miller,2025-26,1968,Shot Creator,0.48,,,3.07,league,v2-kmeans
+raynama01,Maxime Raynaud,2025-26,1964,Big,0.76,,,5.0,league,v2-kmeans
+aytonde01,Deandre Ayton,2025-26,1958,Center,0.6,Big,0.27,5.0,league,v2-kmeans
+walkeja02,Jarace Walker,2025-26,1953,Shooting Wing,0.44,Big,0.31,3.38,league,v2-kmeans
+hausesa01,Sam Hauser,2025-26,1934,Shooting Wing,0.62,,,3.83,league,v2-kmeans
+hachiru01,Rui Hachimura,2025-26,1927,Shooting Wing,0.4,,,4.09,league,v2-kmeans
+quetane01,Neemias Queta,2025-26,1926,Center,0.99,,,5.0,league,v2-kmeans
+claxtni01,Nic Claxton,2025-26,1920,Center,0.78,,,5.0,league,v2-kmeans
+turnemy01,Myles Turner,2025-26,1912,Big,0.76,,,5.0,league,v2-kmeans
+johnske04,Keldon Johnson,2025-26,1911,Defensive Forward,0.54,,,2.94,league,v2-kmeans
+blackan01,Anthony Black,2025-26,1910,Lead Guard,0.36,Shooting Wing,0.27,1.52,league,v2-kmeans
+dasiltr01,Tristan Da Silva,2025-26,1899,Shooting Wing,0.69,Defensive Forward,0.27,3.09,league,v2-kmeans
+diabamo01,Moussa Diabaté,2025-26,1899,Center,0.99,,,4.99,league,v2-kmeans
+thompau01,Ausar Thompson,2025-26,1896,Defensive Forward,0.36,,,3.14,league,v2-kmeans
+cliffni01,Nique Clifford,2025-26,1882,Shooting Wing,0.79,,,2.15,league,v2-kmeans
+dosunay01,Ayo Dosunmu,2025-26,1881,Shooting Wing,0.56,,,1.83,league,v2-kmeans
+collijo01,John Collins,2025-26,1872,Defensive Forward,0.54,Big,0.3,4.1,league,v2-kmeans
+greendr01,Draymond Green,2025-26,1869,Big,0.46,,,4.37,league,v2-kmeans
+wembavi01,Victor Wembanyama,2025-26,1866,Big,0.35,Center,0.25,5.0,league,v2-kmeans
+westbru01,Russell Westbrook,2025-26,1853,Lead Guard,0.63,,,2.44,league,v2-kmeans
+sheadja01,Jamal Shead,2025-26,1852,Lead Guard,0.75,,,1.0,league,v2-kmeans
+larsspe01,Pelle Larsson,2025-26,1849,Shooting Wing,0.42,Defensive Forward,0.32,2.73,league,v2-kmeans
+dortlu01,Luguentz Dort,2025-26,1849,Shooting Wing,0.74,,,3.58,league,v2-kmeans
+jamessi01,Sion James,2025-26,1843,Shooting Wing,0.67,Defensive Forward,0.25,2.19,league,v2-kmeans
+willizi01,Zion Williamson,2025-26,1841,Big,0.26,,,4.03,league,v2-kmeans
+wellsja01,Jaylen Wells,2025-26,1821,Shooting Wing,0.85,,,3.06,league,v2-kmeans
+vucevni01,Nikola Vučević,2025-26,1818,Big,0.81,,,4.99,league,v2-kmeans
+ighodos01,Oso Ighodaro,2025-26,1808,Center,0.81,,,4.97,league,v2-kmeans
+kuzmaky01,Kyle Kuzma,2025-26,1806,Big,0.35,Shooting Wing,0.28,3.38,league,v2-kmeans
+filipky01,Kyle Filipowski,2025-26,1801,Big,0.8,,,4.84,league,v2-kmeans
+nembhan01,Andrew Nembhard,2025-26,1786,Lead Guard,0.86,,,1.23,league,v2-kmeans
+georgke01,Keyonte George,2025-26,1786,Lead Guard,0.82,,,1.0,league,v2-kmeans
+clownno01,Noah Clowney,2025-26,1780,Big,0.45,Shooting Wing,0.3,3.89,league,v2-kmeans
+tysonja01,Jaylon Tyson,2025-26,1777,Defensive Forward,0.64,Shooting Wing,0.25,3.0,league,v2-kmeans
+smartma01,Marcus Smart,2025-26,1769,Shooting Wing,0.66,,,1.78,league,v2-kmeans
+sensabr01,Brice Sensabaugh,2025-26,1762,Shooting Wing,0.76,,,2.98,league,v2-kmeans
+reaveau01,Austin Reaves,2025-26,1762,Lead Guard,0.59,Shot Creator,0.3,2.2,league,v2-kmeans
+jonestr01,Tre Jones,2025-26,1752,Lead Guard,0.48,,,1.02,league,v2-kmeans
+mamuksa01,Sandro Mamukelashvili,2025-26,1751,Big,0.87,,,4.92,league,v2-kmeans
+harrito02,Tobias Harris,2025-26,1746,Big,0.34,Defensive Forward,0.27,4.01,league,v2-kmeans
+achiupr01,Precious Achiuwa,2025-26,1745,Big,0.47,Defensive Forward,0.27,4.17,league,v2-kmeans
+washipj01,P.J. Washington,2025-26,1736,Big,0.79,,,4.12,league,v2-kmeans
+giddejo01,Josh Giddey,2025-26,1731,Lead Guard,0.59,,,1.54,league,v2-kmeans
+barrerj01,RJ Barrett,2025-26,1726,Shooting Wing,0.36,,,2.51,league,v2-kmeans
+huffja01,Jay Huff,2025-26,1719,Big,0.54,,,5.0,league,v2-kmeans
+powelno01,Norman Powell,2025-26,1717,Shooting Wing,0.39,Lead Guard,0.32,1.95,league,v2-kmeans
+spencca01,Cam Spencer,2025-26,1714,Lead Guard,0.81,,,1.51,league,v2-kmeans
+wareke01,Kel'el Ware,2025-26,1704,Center,0.53,Big,0.32,5.0,league,v2-kmeans
+brookdi01,Dillon Brooks,2025-26,1702,Shot Creator,0.63,,,3.95,league,v2-kmeans
+schrode01,Dennis Schröder,2025-26,1697,Lead Guard,0.96,,,1.0,league,v2-kmeans
+okorois01,Isaac Okoro,2025-26,1695,Defensive Forward,0.65,,,2.73,league,v2-kmeans
+grantje01,Jerami Grant,2025-26,1695,Shooting Wing,0.33,Defensive Forward,0.26,3.45,league,v2-kmeans
+barlodo01,Dominick Barlow,2025-26,1689,Defensive Forward,0.49,,,4.11,league,v2-kmeans
+portemi01,Michael Porter Jr.,2025-26,1689,Shot Creator,0.5,,,3.18,league,v2-kmeans
+kennalu01,Luke Kennard,2025-26,1681,Shooting Wing,0.85,,,2.31,league,v2-kmeans
+johnsca02,Cameron Johnson,2025-26,1647,Shooting Wing,0.67,,,3.66,league,v2-kmeans
+lopezbr01,Brook Lopez,2025-26,1635,Big,0.67,,,5.0,league,v2-kmeans
+rileywi01,Will Riley,2025-26,1633,Shooting Wing,0.39,,,3.93,league,v2-kmeans
+willico04,Cody Williams,2025-26,1631,Defensive Forward,0.66,,,2.57,league,v2-kmeans
+mathube01,Bennedict Mathurin,2025-26,1620,Shot Creator,0.67,,,2.75,league,v2-kmeans
+portibo01,Bobby Portis,2025-26,1619,Big,0.4,,,4.16,league,v2-kmeans
+sextoco01,Collin Sexton,2025-26,1614,Lead Guard,0.81,,,1.76,league,v2-kmeans
+cowarce01,Cedric Coward,2025-26,1598,Shooting Wing,0.44,,,2.37,league,v2-kmeans
+watsope01,Peyton Watson,2025-26,1598,Defensive Forward,0.4,Big,0.33,3.16,league,v2-kmeans
+joneshe01,Herbert Jones,2025-26,1588,Defensive Forward,0.48,Shooting Wing,0.41,2.1,league,v2-kmeans
+suggsja01,Jalen Suggs,2025-26,1574,Lead Guard,0.72,,,1.11,league,v2-kmeans
+oubreke01,Kelly Oubre Jr.,2025-26,1574,Defensive Forward,0.7,,,3.21,league,v2-kmeans
+goodwjo01,Jordan Goodwin,2025-26,1572,Defensive Forward,0.44,,,1.68,league,v2-kmeans
+holidjr01,Jrue Holiday,2025-26,1560,Lead Guard,0.92,,,1.25,league,v2-kmeans
+harpedy01,Dylan Harper,2025-26,1558,Lead Guard,0.45,,,2.22,league,v2-kmeans
+hollaro01,Ron Holland,2025-26,1551,Defensive Forward,0.83,,,3.75,league,v2-kmeans
+easonta01,Tari Eason,2025-26,1549,Defensive Forward,0.71,,,3.42,league,v2-kmeans
+huertke01,Kevin Huerter,2025-26,1549,Shooting Wing,0.77,,,2.83,league,v2-kmeans
+moodymo01,Moses Moody,2025-26,1540,Shooting Wing,0.81,,,3.03,league,v2-kmeans
+mannte01,Terance Mann,2025-26,1529,Shooting Wing,0.59,,,2.22,league,v2-kmeans
+allenja01,Jarrett Allen,2025-26,1519,Center,0.84,,,5.0,league,v2-kmeans
+colliis01,Isaiah Collier,2025-26,1517,Lead Guard,0.8,,,1.5,league,v2-kmeans
+joeis01,Isaiah Joe,2025-26,1507,Shooting Wing,0.81,,,1.46,league,v2-kmeans
+landajo01,Jock Landale,2025-26,1506,Big,0.75,,,5.0,league,v2-kmeans
+risacza01,Zaccharie Risacher,2025-26,1503,Defensive Forward,0.73,,,3.06,league,v2-kmeans
+thompkl01,Klay Thompson,2025-26,1497,Shooting Wing,0.77,,,2.57,league,v2-kmeans
+kalkbry01,Ryan Kalkbrenner,2025-26,1479,Center,0.91,,,5.0,league,v2-kmeans
+elliske01,Keon Ellis,2025-26,1478,Defensive Forward,0.5,Shooting Wing,0.37,1.91,league,v2-kmeans
+walteja01,Ja'Kobe Walter,2025-26,1474,Defensive Forward,0.65,Shooting Wing,0.28,1.96,league,v2-kmeans
+willipa01,Patrick Williams,2025-26,1474,Shooting Wing,0.64,,,3.75,league,v2-kmeans
+mitchaj01,Ajay Mitchell,2025-26,1473,Lead Guard,0.65,,,2.38,league,v2-kmeans
+sharpsh01,Shaedon Sharpe,2025-26,1471,Lead Guard,0.66,,,1.65,league,v2-kmeans
+coulibi01,Bilal Coulibaly,2025-26,1468,Defensive Forward,0.55,,,2.62,league,v2-kmeans
+allengr01,Grayson Allen,2025-26,1467,Lead Guard,0.58,Shooting Wing,0.27,1.84,league,v2-kmeans
+willibr03,Brandon Williams,2025-26,1463,Lead Guard,0.62,,,1.01,league,v2-kmeans
+jenkida01,Daniss Jenkins,2025-26,1455,Lead Guard,0.89,,,1.08,league,v2-kmeans
+jacksja02,Jaren Jackson Jr.,2025-26,1454,Big,0.75,,,4.45,league,v2-kmeans
+greenja02,Javonte Green,2025-26,1446,Defensive Forward,0.69,,,2.27,league,v2-kmeans
+zubaciv01,Ivica Zubac,2025-26,1446,Center,0.64,,,4.98,league,v2-kmeans
+johnstr03,Tre Johnson,2025-26,1443,Shooting Wing,0.43,Lead Guard,0.36,2.03,league,v2-kmeans
+markkla01,Lauri Markkanen,2025-26,1443,Big,0.67,,,4.08,league,v2-kmeans
+middlkh01,Khris Middleton,2025-26,1439,Shot Creator,0.54,,,3.67,league,v2-kmeans
+cissosi01,Sidy Cissoko,2025-26,1435,Defensive Forward,0.68,Shooting Wing,0.27,2.47,league,v2-kmeans
+kornelu01,Luke Kornet,2025-26,1430,Center,0.95,,,4.92,league,v2-kmeans
+scheiba01,Baylor Scheierman,2025-26,1429,Shooting Wing,0.81,,,2.38,league,v2-kmeans
+jonessp01,Spencer Jones,2025-26,1417,Defensive Forward,0.79,,,3.65,league,v2-kmeans
+willima07,Mark Williams,2025-26,1416,Center,0.99,,,5.0,league,v2-kmeans
+wiggiaa01,Aaron Wiggins,2025-26,1414,Shooting Wing,0.64,Defensive Forward,0.27,2.83,league,v2-kmeans
+claytwa01,Walter Clayton,2025-26,1410,Lead Guard,0.92,,,1.36,league,v2-kmeans
+braunch01,Christian Braun,2025-26,1399,Defensive Forward,0.52,Shooting Wing,0.3,2.74,league,v2-kmeans
+santogu01,Gui Santos,2025-26,1395,Defensive Forward,0.43,Big,0.32,3.83,league,v2-kmeans
+krejcvi01,Vít Krejčí,2025-26,1392,Shooting Wing,0.75,,,1.48,league,v2-kmeans
+georgky01,Kyshawn George,2025-26,1391,Shot Creator,0.64,,,3.54,league,v2-kmeans
+sheppbe01,Ben Sheppard,2025-26,1390,Shooting Wing,0.85,,,2.09,league,v2-kmeans
+champju01,Justin Champagnie,2025-26,1377,Defensive Forward,0.63,,,3.08,league,v2-kmeans
+richawi02,Will Richard,2025-26,1377,Defensive Forward,0.71,,,2.09,league,v2-kmeans
+trentga02,Gary Trent Jr.,2025-26,1377,Shooting Wing,0.87,,,2.61,league,v2-kmeans
+merrisa01,Sam Merrill,2025-26,1377,Shooting Wing,0.85,,,2.74,league,v2-kmeans
+simonan01,Anfernee Simons,2025-26,1372,Lead Guard,0.69,,,1.54,league,v2-kmeans
+alvarjo01,Jose Alvarado,2025-26,1370,Lead Guard,0.48,Shooting Wing,0.35,1.0,league,v2-kmeans
+monkma01,Malik Monk,2025-26,1364,Lead Guard,0.74,,,1.73,league,v2-kmeans
+dunnry01,Ryan Dunn,2025-26,1355,Defensive Forward,0.84,,,3.49,league,v2-kmeans
+okogijo01,Josh Okogie,2025-26,1354,Defensive Forward,0.84,,,2.19,league,v2-kmeans
+sandeko01,Kobe Sanders,2025-26,1351,Shooting Wing,0.87,,,2.18,league,v2-kmeans
+jonesde02,Derrick Jones Jr.,2025-26,1350,Defensive Forward,0.84,,,2.82,league,v2-kmeans
+garlada01,Darius Garland,2025-26,1344,Lead Guard,0.92,,,1.08,league,v2-kmeans
+nesmiaa01,Aaron Nesmith,2025-26,1335,Shooting Wing,0.81,,,2.66,league,v2-kmeans
+murrakr01,Kris Murray,2025-26,1333,Defensive Forward,0.88,,,2.72,league,v2-kmeans
+curryst01,Stephen Curry,2025-26,1329,Lead Guard,0.83,,,1.0,league,v2-kmeans
+millejo02,Jordan Miller,2025-26,1325,Defensive Forward,0.4,Shooting Wing,0.29,2.51,league,v2-kmeans
+poweldr01,Drake Powell,2025-26,1320,Shooting Wing,0.82,,,1.67,league,v2-kmeans
+simsje01,Jericho Sims,2025-26,1318,Center,0.73,,,4.79,league,v2-kmeans
+wadede01,Dean Wade,2025-26,1318,Defensive Forward,0.45,Shooting Wing,0.31,4.0,league,v2-kmeans
+stewais01,Isaiah Stewart,2025-26,1317,Big,0.44,Center,0.32,4.75,league,v2-kmeans
+demineg01,Egor Dëmin,2025-26,1308,Shooting Wing,0.53,Lead Guard,0.35,1.25,league,v2-kmeans
+sarral01,Alex Sarr,2025-26,1305,Big,0.67,,,4.99,league,v2-kmeans
+missiyv01,Yves Missi,2025-26,1297,Center,0.89,,,5.0,league,v2-kmeans
+batumni01,Nicolas Batum,2025-26,1295,Shooting Wing,0.46,Defensive Forward,0.31,3.8,league,v2-kmeans
+willizi02,Ziaire Williams,2025-26,1281,Defensive Forward,0.71,,,2.94,league,v2-kmeans
+clarkjo01,Jordan Clarkson,2025-26,1279,Shooting Wing,0.74,,,2.33,league,v2-kmeans
+willija07,Jaylin Williams,2025-26,1277,Big,0.64,,,4.57,league,v2-kmeans
+porteke02,Kevin Porter Jr.,2025-26,1261,Lead Guard,0.67,,,1.56,league,v2-kmeans
+whiteco01,Coby White,2025-26,1249,Lead Guard,0.69,,,1.61,league,v2-kmeans
+murraco01,Collin Murray-Boyles,2025-26,1246,Center,0.63,,,4.03,league,v2-kmeans
+traorno01,Nolan Traoré,2025-26,1243,Lead Guard,0.8,,,1.03,league,v2-kmeans
+bonaad01,Adem Bona,2025-26,1234,Center,0.92,,,4.96,league,v2-kmeans
+drumman01,Andre Drummond,2025-26,1231,Center,0.46,,,4.99,league,v2-kmeans
+spencpa01,Pat Spencer,2025-26,1229,Lead Guard,0.94,,,1.38,league,v2-kmeans
+lavinza01,Zach LaVine,2025-26,1224,Shooting Wing,0.53,Lead Guard,0.26,2.02,league,v2-kmeans
+walshjo01,Jordan Walsh,2025-26,1212,Defensive Forward,0.77,,,3.65,league,v2-kmeans
+hayesja02,Jaxson Hayes,2025-26,1207,Center,0.86,,,5.0,league,v2-kmeans
+embiijo01,Joel Embiid,2025-26,1201,Shot Creator,0.59,,,5.0,league,v2-kmeans
+baglema01,Marvin Bagley III,2025-26,1201,Center,0.84,,,4.98,league,v2-kmeans
+aldamsa01,Santi Aldama,2025-26,1198,Big,0.9,,,3.98,league,v2-kmeans
+gaffoda01,Daniel Gafford,2025-26,1195,Center,0.99,,,5.0,league,v2-kmeans
+wolfda01,Danny Wolf,2025-26,1187,Big,0.92,,,4.22,league,v2-kmeans
+butleji01,Jimmy Butler,2025-26,1182,Shot Creator,0.4,,,3.48,league,v2-kmeans
+gueyemo02,Mouhamed Gueye,2025-26,1179,Defensive Forward,0.61,,,4.44,league,v2-kmeans
+jacksgg01,GG Jackson II,2025-26,1178,Big,0.84,,,4.2,league,v2-kmeans
+hylanbo01,Bones Hyland,2025-26,1177,Lead Guard,0.85,,,1.08,league,v2-kmeans
+huntede01,De'Andre Hunter,2025-26,1176,Shooting Wing,0.57,,,3.33,league,v2-kmeans
+robinmi01,Mitchell Robinson,2025-26,1175,Center,0.8,,,4.76,league,v2-kmeans
+fontesi01,Simone Fontecchio,2025-26,1173,Shooting Wing,0.6,,,3.79,league,v2-kmeans
+nembhry01,Ryan Nembhard,2025-26,1171,Lead Guard,0.63,,,1.0,league,v2-kmeans
+shamela01,Landry Shamet,2025-26,1171,Shooting Wing,0.76,,,2.09,league,v2-kmeans
+sharpda01,Day'Ron Sharpe,2025-26,1160,Center,0.58,,,5.0,league,v2-kmeans
+mccaija01,Jared McCain,2025-26,1160,Shooting Wing,0.73,,,2.05,league,v2-kmeans
+postqu01,Quinten Post,2025-26,1159,Big,0.76,,,4.93,league,v2-kmeans
+mykhasv01,Svi Mykhailiuk,2025-26,1156,Shooting Wing,0.86,,,2.39,league,v2-kmeans
+leverca01,Caris LeVert,2025-26,1154,Shooting Wing,0.35,Lead Guard,0.31,2.67,league,v2-kmeans
+poeltja01,Jakob Poeltl,2025-26,1149,Center,0.52,Big,0.29,5.0,league,v2-kmeans
+portecr01,Craig Porter Jr.,2025-26,1148,Defensive Forward,0.34,Lead Guard,0.27,1.14,league,v2-kmeans
+paytoga02,Gary Payton II,2025-26,1142,Defensive Forward,0.7,,,2.06,league,v2-kmeans
+smithdr01,Dru Smith,2025-26,1141,Defensive Forward,0.41,,,1.29,league,v2-kmeans
+harteis01,Isaiah Hartenstein,2025-26,1137,Center,0.88,,,5.0,league,v2-kmeans
+georgpa01,Paul George,2025-26,1135,Shot Creator,0.54,,,3.55,league,v2-kmeans
+vandeja01,Jarred Vanderbilt,2025-26,1128,Defensive Forward,0.55,,,3.74,league,v2-kmeans
+meltode01,De'Anthony Melton,2025-26,1125,Lead Guard,0.48,,,1.24,league,v2-kmeans
+garzalu01,Luka Garza,2025-26,1118,Big,0.54,,,4.96,league,v2-kmeans
+hendrta01,Taylor Hendricks,2025-26,1118,Defensive Forward,0.61,Big,0.26,4.44,league,v2-kmeans
+konchjo01,John Konchar,2025-26,1115,Defensive Forward,0.72,,,2.67,league,v2-kmeans
+diengou01,Ousmane Dieng,2025-26,1099,Shot Creator,0.43,,,4.25,league,v2-kmeans
+smithja04,Jalen Smith,2025-26,1095,Big,0.87,,,4.62,league,v2-kmeans
+caldwke01,Kentavious Caldwell-Pope,2025-26,1088,Shooting Wing,0.63,,,2.2,league,v2-kmeans
+gonzahu01,Hugo González,2025-26,1084,Defensive Forward,0.85,,,2.86,league,v2-kmeans
+nurkiju01,Jusuf Nurkić,2025-26,1083,Big,0.53,,,5.0,league,v2-kmeans
+mcbrimi01,Miles McBride,2025-26,1080,Shooting Wing,0.7,,,1.67,league,v2-kmeans
+kispeco01,Corey Kispert,2025-26,1080,Shooting Wing,0.76,,,2.83,league,v2-kmeans
+ruperra01,Rayan Rupert,2025-26,1072,Defensive Forward,0.75,,,2.77,league,v2-kmeans
+dickgr01,Gradey Dick,2025-26,1067,Defensive Forward,0.56,Shooting Wing,0.35,2.6,league,v2-kmeans
+antetgi01,Giannis Antetokounmpo,2025-26,1039,Shot Creator,0.35,,,4.2,league,v2-kmeans
+herroty01,Tyler Herro,2025-26,1033,Lead Guard,0.51,,,2.15,league,v2-kmeans
+watkija01,Jamir Watkins,2025-26,1032,Defensive Forward,0.92,,,2.48,league,v2-kmeans
+carusal01,Alex Caruso,2025-26,1020,Defensive Forward,0.7,,,2.98,league,v2-kmeans
+wagnefr01,Franz Wagner,2025-26,1019,Shot Creator,0.74,,,3.52,league,v2-kmeans
+loveca01,Caleb Love,2025-26,1013,Lead Guard,0.59,Shooting Wing,0.31,1.16,league,v2-kmeans
+williro04,Robert Williams,2025-26,1008,Center,0.66,,,4.95,league,v2-kmeans
+yabusgu01,Guerschon Yabusele,2025-26,1007,Big,0.68,,,4.67,league,v2-kmeans
+gordoaa01,Aaron Gordon,2025-26,1005,Big,0.58,,,4.21,league,v2-kmeans
+tomlina01,Nae'Qwan Tomlin,2025-26,1004,Defensive Forward,0.62,,,3.91,league,v2-kmeans
+conlemi01,Mike Conley,2025-26,991,Shooting Wing,0.67,,,1.0,league,v2-kmeans
+prospol01,Olivier-Maxence Prosper,2025-26,984,Defensive Forward,0.62,,,3.93,league,v2-kmeans
+jonesty01,Tyus Jones,2025-26,979,Shooting Wing,0.55,Lead Guard,0.26,1.0,league,v2-kmeans
+edwarju01,Justin Edwards,2025-26,977,Shooting Wing,0.55,Defensive Forward,0.25,3.08,league,v2-kmeans
+agbajoc01,Ochai Agbaji,2025-26,973,Defensive Forward,0.57,Shooting Wing,0.31,2.12,league,v2-kmeans
+bitadgo01,Goga Bitadze,2025-26,972,Center,0.99,,,5.0,league,v2-kmeans
+dilliro01,Rob Dillingham,2025-26,970,Lead Guard,0.89,,,1.36,league,v2-kmeans
+horfoal01,Al Horford,2025-26,969,Big,0.67,,,4.94,league,v2-kmeans
+mccontj01,T.J. McConnell,2025-26,963,Lead Guard,0.47,,,1.0,league,v2-kmeans
+brownko01,Kobe Brown,2025-26,963,Defensive Forward,0.46,Shooting Wing,0.26,3.79,league,v2-kmeans
+gillan01,Anthony Gill,2025-26,951,Defensive Forward,0.41,Big,0.35,4.62,league,v2-kmeans
+jakucka01,Kasparas Jakučionis,2025-26,945,Shooting Wing,0.59,,,1.15,league,v2-kmeans
+willija06,Jalen Williams,2025-26,936,Shot Creator,0.84,,,3.13,league,v2-kmeans
+poolejo01,Jordan Poole,2025-26,933,Lead Guard,0.65,,,1.6,league,v2-kmeans
+capelca01,Clint Capela,2025-26,926,Center,0.95,,,4.87,league,v2-kmeans
+sarafbe01,Ben Saraf,2025-26,916,Lead Guard,0.62,,,2.26,league,v2-kmeans
+peavymi01,Micah Peavy,2025-26,913,Defensive Forward,0.88,,,2.78,league,v2-kmeans
+matkoka01,Karlo Matković,2025-26,912,Center,0.46,,,4.33,league,v2-kmeans
+greenjo02,Josh Green,2025-26,908,Defensive Forward,0.5,Shooting Wing,0.38,1.94,league,v2-kmeans
+pottemi01,Micah Potter,2025-26,908,Big,0.7,,,4.92,league,v2-kmeans
+jacksis01,Isaiah Jackson,2025-26,908,Center,0.98,,,4.94,league,v2-kmeans
+cardwdy01,Dylan Cardwell,2025-26,907,Center,0.91,,,4.74,league,v2-kmeans
+poweldw01,Dwight Powell,2025-26,904,Center,0.46,,,4.94,league,v2-kmeans
+reedpa01,Paul Reed,2025-26,901,Center,0.54,,,4.93,league,v2-kmeans
+hardyja02,Jaden Hardy,2025-26,898,Shooting Wing,0.62,,,1.86,league,v2-kmeans
+jacksqu01,Quenton Jackson,2025-26,897,Lead Guard,0.37,Shooting Wing,0.32,1.15,league,v2-kmeans
+clarkja02,Jaylen Clark,2025-26,888,Defensive Forward,0.82,,,2.14,league,v2-kmeans
+thomaca02,Cam Thomas,2025-26,881,Lead Guard,0.51,Shot Creator,0.31,1.74,league,v2-kmeans
+mcgowbr01,Bryce McGowens,2025-26,880,Defensive Forward,0.49,Shooting Wing,0.37,2.23,league,v2-kmeans
+vincega01,Gabe Vincent,2025-26,879,Shooting Wing,0.59,,,1.01,league,v2-kmeans
+valanjo01,Jonas Valančiūnas,2025-26,871,Big,0.45,,,4.95,league,v2-kmeans
+carteje01,Jevon Carter,2025-26,867,Shooting Wing,0.53,Lead Guard,0.3,1.06,league,v2-kmeans
+watfotr01,Trendon Watford,2025-26,864,Big,0.65,,,4.01,league,v2-kmeans
+strawju01,Julian Strawther,2025-26,861,Shooting Wing,0.96,,,2.73,league,v2-kmeans
+wilsoja03,Jalen Wilson,2025-26,859,Shooting Wing,0.56,,,3.79,league,v2-kmeans
+martica02,Caleb Martin,2025-26,856,Defensive Forward,0.71,,,2.47,league,v2-kmeans
+willike04,Kenrich Williams,2025-26,855,Big,0.36,Shooting Wing,0.27,4.04,league,v2-kmeans
+anderky01,Kyle Anderson,2025-26,853,Defensive Forward,0.33,,,3.61,league,v2-kmeans
+plowdda01,Daeqwon Plowden,2025-26,844,Shooting Wing,0.83,,,2.6,league,v2-kmeans
+minotjo01,Josh Minott,2025-26,834,Defensive Forward,0.55,,,4.06,league,v2-kmeans
+smallja01,Javon Small,2025-26,830,Lead Guard,0.86,,,1.05,league,v2-kmeans
+kuminjo01,Jonathan Kuminga,2025-26,830,Big,0.56,,,4.19,league,v2-kmeans
+greenja05,Jalen Green,2025-26,828,Lead Guard,0.66,,,2.2,league,v2-kmeans
+willivi01,Vince Williams Jr.,2025-26,820,Lead Guard,0.69,,,1.07,league,v2-kmeans
+hieldbu01,Buddy Hield,2025-26,819,Shooting Wing,0.77,,,2.86,league,v2-kmeans
+bryanca01,Carter Bryant,2025-26,818,Defensive Forward,0.37,Big,0.34,3.62,league,v2-kmeans
+jovicni01,Nikola Jović,2025-26,808,Big,0.69,,,4.38,league,v2-kmeans
+pickeja02,Jalen Pickett,2025-26,807,Shooting Wing,0.56,Lead Guard,0.29,1.4,league,v2-kmeans
+murrake02,Keegan Murray,2025-26,793,Big,0.36,,,3.76,league,v2-kmeans
+holidaa01,Aaron Holiday,2025-26,781,Shooting Wing,0.51,Lead Guard,0.28,1.0,league,v2-kmeans
+martity01,Tyrese Martin,2025-26,777,Shooting Wing,0.88,,,2.23,league,v2-kmeans
+porzikr01,Kristaps Porziņģis,2025-26,769,Big,0.63,,,5.0,league,v2-kmeans
+walkeja01,Jabari Walker,2025-26,762,Defensive Forward,0.59,,,3.84,league,v2-kmeans
+pendano01,Noah Penda,2025-26,757,Defensive Forward,0.7,,,3.03,league,v2-kmeans
+hendesc01,Scoot Henderson,2025-26,748,Lead Guard,0.97,,,1.0,league,v2-kmeans
+nancepe01,Pete Nance,2025-26,737,Shooting Wing,0.44,Defensive Forward,0.26,3.77,league,v2-kmeans
+bryanth01,Thomas Bryant,2025-26,732,Big,0.86,,,5.0,league,v2-kmeans
+adamsst01,Steven Adams,2025-26,730,Center,0.77,,,5.0,league,v2-kmeans
+balllo01,Lonzo Ball,2025-26,728,Shooting Wing,0.39,,,1.61,league,v2-kmeans
+kolekty01,Tyler Kolek,2025-26,727,Lead Guard,0.89,,,1.2,league,v2-kmeans
+millele01,Leonard Miller,2025-26,719,Defensive Forward,0.47,Big,0.31,3.41,league,v2-kmeans
+willigr01,Grant Williams,2025-26,711,Big,0.38,Shooting Wing,0.33,4.12,league,v2-kmeans
+richani01,Nick Richards,2025-26,701,Center,0.72,,,4.99,league,v2-kmeans
+coopesh01,Sharife Cooper,2025-26,700,Lead Guard,0.77,,,1.0,league,v2-kmeans
+cartede02,Devin Carter,2025-26,700,Lead Guard,0.85,,,1.05,league,v2-kmeans
+howarje01,Jett Howard,2025-26,695,Shooting Wing,0.84,,,3.17,league,v2-kmeans
+hawkijo01,Jordan Hawkins,2025-26,692,Shooting Wing,0.67,,,2.07,league,v2-kmeans
+flemira01,Rasheer Fleming,2025-26,673,Defensive Forward,0.61,,,4.08,league,v2-kmeans
+mashaja01,Jahmai Mashack,2025-26,673,Defensive Forward,0.47,Shooting Wing,0.37,2.26,league,v2-kmeans
+vukcetr01,Tristan Vukcevic,2025-26,671,Big,0.68,,,5.0,league,v2-kmeans
+iveyja01,Jaden Ivey,2025-26,670,Shooting Wing,0.84,,,1.77,league,v2-kmeans
+manntr01,Tre Mann,2025-26,669,Lead Guard,0.91,,,1.09,league,v2-kmeans
+harriga01,Gary Harris,2025-26,661,Shooting Wing,0.46,Defensive Forward,0.43,2.21,league,v2-kmeans
+thompet01,Ethan Thompson,2025-26,653,Shooting Wing,0.9,,,1.96,league,v2-kmeans
+bouyeja01,Jamaree Bouyea,2025-26,644,Lead Guard,0.78,,,1.0,league,v2-kmeans
+furphjo01,Johnny Furphy,2025-26,643,Defensive Forward,0.64,,,2.56,league,v2-kmeans
+diawamo01,Mohamed Diawara,2025-26,634,Shooting Wing,0.82,,,3.57,league,v2-kmeans
+nnajize01,Zeke Nnaji,2025-26,626,Big,0.6,,,4.71,league,v2-kmeans
+davisan02,Anthony Davis,2025-26,626,Big,0.47,,,4.89,league,v2-kmeans
+finnedo01,Dorian Finney-Smith,2025-26,620,Shooting Wing,0.56,Defensive Forward,0.3,3.45,league,v2-kmeans
+joneska03,Kam Jones,2025-26,616,Shooting Wing,0.48,Lead Guard,0.33,2.07,league,v2-kmeans
+loveke01,Kevin Love,2025-26,613,Big,0.61,,,4.16,league,v2-kmeans
+princta02,Taurean Prince,2025-26,611,Shooting Wing,0.75,,,2.91,league,v2-kmeans
+richaja02,Jase Richardson,2025-26,587,Shooting Wing,0.79,,,1.7,league,v2-kmeans
+salauti01,Tidjane Salaün,2025-26,575,Big,0.56,,,4.16,league,v2-kmeans
+moranja01,Ja Morant,2025-26,569,Lead Guard,0.72,,,1.0,league,v2-kmeans
+sabondo01,Domantas Sabonis,2025-26,564,Big,0.49,,,4.82,league,v2-kmeans
+knechda01,Dalton Knecht,2025-26,553,Shooting Wing,0.87,,,2.61,league,v2-kmeans
+eubandr01,Drew Eubanks,2025-26,552,Center,0.56,Big,0.29,4.99,league,v2-kmeans
+terryda01,Dalen Terry,2025-26,551,Defensive Forward,0.89,,,2.55,league,v2-kmeans
+proctty01,Tyrese Proctor,2025-26,545,Lead Guard,0.84,,,1.53,league,v2-kmeans
+harklej01,Elijah Harkless,2025-26,545,Shooting Wing,0.35,Defensive Forward,0.29,1.53,league,v2-kmeans
+shannte01,Terrence Shannon Jr.,2025-26,538,Shooting Wing,0.37,,,2.8,league,v2-kmeans
+wallake01,Keaton Wallace,2025-26,536,Lead Guard,0.59,Shooting Wing,0.26,1.04,league,v2-kmeans
+cissemo01,Moussa Cissé,2025-26,530,Center,0.88,,,5.0,league,v2-kmeans
+anthoco01,Cole Anthony,2025-26,527,Lead Guard,0.84,,,1.01,league,v2-kmeans
+tatumja01,Jayson Tatum,2025-26,522,Shot Creator,0.57,,,4.05,league,v2-kmeans
+isaacjo01,Jonathan Isaac,2025-26,521,Center,0.47,,,4.18,league,v2-kmeans
+battlja01,Jamison Battle,2025-26,517,Shooting Wing,0.52,,,3.45,league,v2-kmeans
+newelas01,Asa Newell,2025-26,500,Defensive Forward,0.56,,,4.27,league,v2-kmeans
+carrica01,Bub Carrington,2025-26,2271,Lead Guard,0.78,,,1.13,wizards-on-league-model,v2-kmeans
+rileywi01,Will Riley,2025-26,1633,Shooting Wing,0.39,,,3.93,wizards-on-league-model,v2-kmeans
+coulibi01,Bilal Coulibaly,2025-26,1468,Defensive Forward,0.55,,,2.62,wizards-on-league-model,v2-kmeans
+johnstr03,Tre Johnson,2025-26,1443,Shooting Wing,0.43,Lead Guard,0.36,2.03,wizards-on-league-model,v2-kmeans
+georgky01,Kyshawn George,2025-26,1391,Shot Creator,0.64,,,3.54,wizards-on-league-model,v2-kmeans
+champju01,Justin Champagnie,2025-26,1377,Defensive Forward,0.63,,,3.08,wizards-on-league-model,v2-kmeans
+sarral01,Alex Sarr,2025-26,1305,Big,0.67,,,4.99,wizards-on-league-model,v2-kmeans
+mccolcj01,CJ McCollum,2025-26,1082,Lead Guard,0.85,,,1.45,wizards-on-league-model,v2-kmeans
+watkija01,Jamir Watkins,2025-26,1032,Defensive Forward,0.92,,,2.48,wizards-on-league-model,v2-kmeans
+gillan01,Anthony Gill,2025-26,951,Defensive Forward,0.41,Big,0.35,4.62,wizards-on-league-model,v2-kmeans
+middlkh01,Khris Middleton,2025-26,827,Shot Creator,0.56,,,3.98,wizards-on-league-model,v2-kmeans
+baglema01,Marvin Bagley III,2025-26,731,Center,0.92,,,4.99,wizards-on-league-model,v2-kmeans
+coopesh01,Sharife Cooper,2025-26,700,Lead Guard,0.77,,,1.0,wizards-on-league-model,v2-kmeans
+vukcetr01,Tristan Vukcevic,2025-26,671,Big,0.68,,,5.0,wizards-on-league-model,v2-kmeans
+hardyja02,Jaden Hardy,2025-26,470,Shooting Wing,0.51,Lead Guard,0.27,1.81,wizards-on-league-model,v2-kmeans
+blackle01,Leaky Black,2025-26,433,Defensive Forward,0.42,Shooting Wing,0.41,3.18,wizards-on-league-model,v2-kmeans
+reeseju01,Julian Reese,2025-26,402,Center,0.55,,,4.96,wizards-on-league-model,v2-kmeans
+kispeco01,Corey Kispert,2025-26,370,Shooting Wing,0.78,,,2.92,wizards-on-league-model,v2-kmeans
+whitmca01,Cam Whitmore,2025-26,354,Shot Creator,0.23,,,3.31,wizards-on-league-model,v2-kmeans
+branhma01,Malaki Branham,2025-26,275,Shooting Wing,0.52,,,2.04,wizards-on-league-model,v2-kmeans
+johnsaj01,AJ Johnson,2025-26,214,Shooting Wing,0.36,Lead Guard,0.35,1.63,wizards-on-league-model,v2-kmeans
+youngtr01,Trae Young,2025-26,104,Lead Guard,0.52,Shot Creator,0.25,1.0,wizards-on-league-model,v2-kmeans
+willial06,Alondes Williams,2025-26,101,Defensive Forward,0.41,Big,0.27,2.51,wizards-on-league-model,v2-kmeans
+carrica01,Bub Carrington,2025-26,2271,Lead Guard,0.96,,,1.13,wizards-only-model,v2-kmeans
+rileywi01,Will Riley,2025-26,1633,Shot Creator,0.74,,,3.93,wizards-only-model,v2-kmeans
+coulibi01,Bilal Coulibaly,2025-26,1468,Defensive Forward,0.9,,,2.62,wizards-only-model,v2-kmeans
+johnstr03,Tre Johnson,2025-26,1443,Lead Guard,0.9,,,2.03,wizards-only-model,v2-kmeans
+georgky01,Kyshawn George,2025-26,1391,Shot Creator,0.81,,,3.54,wizards-only-model,v2-kmeans
+champju01,Justin Champagnie,2025-26,1377,Defensive Forward,0.8,,,3.08,wizards-only-model,v2-kmeans
+sarral01,Alex Sarr,2025-26,1305,Big,0.98,,,4.99,wizards-only-model,v2-kmeans
+mccolcj01,CJ McCollum,2025-26,1082,Lead Guard,0.99,,,1.45,wizards-only-model,v2-kmeans
+watkija01,Jamir Watkins,2025-26,1032,Defensive Forward,0.85,,,2.48,wizards-only-model,v2-kmeans
+gillan01,Anthony Gill,2025-26,951,Shooting Wing,0.79,,,4.62,wizards-only-model,v2-kmeans
+middlkh01,Khris Middleton,2025-26,827,Shot Creator,0.9,,,3.98,wizards-only-model,v2-kmeans
+baglema01,Marvin Bagley III,2025-26,731,Center,0.96,,,4.99,wizards-only-model,v2-kmeans
+coopesh01,Sharife Cooper,2025-26,700,Lead Guard,0.86,,,1.0,wizards-only-model,v2-kmeans
+vukcetr01,Tristan Vukcevic,2025-26,671,Big,0.97,,,5.0,wizards-only-model,v2-kmeans
+hardyja02,Jaden Hardy,2025-26,470,Lead Guard,0.86,,,1.81,wizards-only-model,v2-kmeans
+blackle01,Leaky Black,2025-26,433,Shot Creator,0.59,,,3.18,wizards-only-model,v2-kmeans
+reeseju01,Julian Reese,2025-26,402,Center,0.96,,,4.96,wizards-only-model,v2-kmeans
+kispeco01,Corey Kispert,2025-26,370,Shooting Wing,0.83,,,2.92,wizards-only-model,v2-kmeans
+whitmca01,Cam Whitmore,2025-26,354,Defensive Forward,0.53,,,3.31,wizards-only-model,v2-kmeans
+branhma01,Malaki Branham,2025-26,275,Defensive Forward,0.47,Shooting Wing,0.25,2.04,wizards-only-model,v2-kmeans
+johnsaj01,AJ Johnson,2025-26,214,Lead Guard,0.37,Defensive Forward,0.33,1.63,wizards-only-model,v2-kmeans
+youngtr01,Trae Young,2025-26,104,Lead Guard,0.43,,,1.0,wizards-only-model,v2-kmeans
+willial06,Alondes Williams,2025-26,101,Defensive Forward,0.42,Shooting Wing,0.36,2.51,wizards-only-model,v2-kmeans
