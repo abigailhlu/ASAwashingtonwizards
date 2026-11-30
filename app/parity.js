@@ -1,4 +1,4 @@
-const M = require(process.argv[2] || "../out/model.json"); const E = require("./engine.js")(M);
+const M = require("../out/model.json"); const E = require("./engine.js")(M);
 let ok = 0, bad = 0, maxd = 0; const t0 = Date.now();
 for (const sit of Object.keys(M.situations)) for (const o of M.opponents) {
   const js = E.search(sit, o, 0), py = M.best_lineups[`${sit}|${o.id}`];

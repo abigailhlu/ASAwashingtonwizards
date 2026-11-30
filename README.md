@@ -24,5 +24,11 @@ For 2026-27 use `--season 2027`. `fetch_bbref.py` was tested on sample HTML, not
 6. **Lineup score.** 10 lineup features; ridge regression of team net rating on minutes-weighted team profiles (LOO R2 0.91, mostly from talent; predicts WAS -11.6 vs actual -11.8), blended 50/50 with priors. Situation multipliers (start, second unit, clutch, protect lead, chase) and opponent multipliers from the opponent cluster centre, plus fit penalties. Positions 1-5 come from Hungarian assignment on BBRef position %, with assist % breaking PG/SG ties.
 7. **Search.** All 11,628 five-man combinations of the 19-man rotation, per situation x opponent; presets = best lineup meeting each style rule (big, quick defensive forwards, five-out, small ball, young core). The second unit allows at most 1 regular starter.
 
+## New in v3
+- **Shot charts** for all 23 Wizards (9,227 shot locations from BBRef shooting pages, `data/was_shots.json`): filter to Wizards games vs full season, 4th quarter + OT, or clutch (4th/OT, last 5 min, within 5). The zone table compares FG% with the league average weighted by attempts. Coordinates: dot centre = marker + 6 px, rim at (250, 64), 9.7 px per ft (calibrated: 99.97% of shots fall on the right side of the 3-point line).
+- **Depth board** for any team: spots 1-5, players stacked by minutes at that spot (team minutes × BBRef position share), start rate = GS/(G+5), plus roster balance by label vs the league.
+- **Matchup**: pick any opponent and situation. Their default five = most games started. The Wizards five comes from the lab or the "best five vs this team" search. The engine scores both fives with team-specific opponent multipliers; the margin is the difference. Spot-by-spot edges pair players by Hungarian slot: offense (shooting, creation, rim pressure) vs defense (perimeter D at 1-3, rim protection + boards at 4-5), in percentile points. Click any opponent for a scouting card (labels, skills, shot zones).
+- New data: `data/league_team_rows.csv` (per-team minutes), `data/league_zones.csv` (zone FG%).
+
 ## Limits
 Box score + play-by-play only (no tracking, matchup or play-type data), so defensive roles come from STL/BLK/REB/DBPM. BBRef no longer serves 5-man lineup tables, so lineup scores are model estimates, not observed results. Player IDs are BBRef IDs; join to NBA.com IDs before writing to the shared table.

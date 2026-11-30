@@ -450,6 +450,38 @@ MODEL = dict(
     teams=[dict(team=t, abbr=a, opp=int(c), net=float(n)) for t, a, c, n in zip(T.team, T.abbr, kmt.labels_, T.net_rtg)],
     best_lineups=best_lineups, starters=[W.loc[i, "id"] for i in STARTERS], best_labels=best_labels, presets={k: v[0] for k, v in PRESETS.items()},
 )
+# --------------------------------------------------------------------------------------------
+# 7. League players, team rosters, team style profiles (depth boards + matchups)
+# --------------------------------------------------------------------------------------------
+LZ = pd.read_csv(Path(__file__).parent / "data" / "league_zones.csv").drop_duplicates("id").set_index("id")
+TR = pd.read_csv(Path(__file__).parent / "data" / "league_team_rows.csv")
+LP = {}
+for j, i in enumerate(L.index):
+    d = L.loc[i]; z = LZ.loc[d.id] if d.id in LZ.index else None
+    zf = lambda c: None if z is None or pd.isna(z[c]) else round(float(z[c]), 3)
+    LP[d.id] = dict(n=d["name"], age=int(d.age), pos=d.pos, pe=r(d.pos_est, 2), pcts=[int(d[f"pct_{k}"]) for k in range(1, 6)],
+                    U=[round(float(u), 2) for u in UL[j]], sk=[int(PL.loc[i, k]) for k in SK], imp=round(float(RL.loc[i, "impact"]), 2),
+                    ast=r(d.ast_pct), bpm=r(d.bpm), usg=r(d.usg), ts=r(d.ts, 3), pts=r(d.pts36),
+                    zone=dict(f=[r(d.rim_share, 3), r(d.short_share, 3), r(d.mid1, 3), r(d.mid2, 3), r(d.three_rate, 3)],
+                              p=[zf("fg_00_03"), zf("fg_03_10"), zf("fg_10_16"), zf("fg_16_3p"), zf("fg_3p")], c3=r(d.corner_share, 3)))
+SLOTN = {"PG": 0, "SG": 1, "SF": 2, "PF": 3, "C": 4, "G": 1, "F": 3}
+rosters = {}
+for _, t in TR.iterrows():
+    if t.team == "WAS": continue
+    rosters.setdefault(t.team, []).append(dict(id=t.id, n=t["name"], pos=t.pos, g=int(t.g), gs=int(t.gs), mp=int(t.mp),
+                                               slot=SLOTN.get(str(t.pos).split("-")[0], 2), m=t.id in LP))
+for k in rosters: rosters[k].sort(key=lambda x: -x["mp"])
+# league-average zone FG% for shot-chart comparisons
+LJ = L.set_index("id").join(LZ.drop(columns=["team"]), how="inner"); fga = LJ.fga36 * LJ.mp / 36
+lgz = {}
+for c, sh in [("fg_00_03", LJ.rim_share), ("fg_03_10", LJ.short_share), ("fg_10_16", LJ.mid1), ("fg_16_3p", LJ.mid2), ("fg_3p", LJ.three_rate), ("fg_corner3", LJ.three_rate * LJ.corner_share)]:
+    w = (fga * sh.fillna(0)); ok = LJ[c].notna() & (w > 0)
+    lgz[c] = round(float(np.average(LJ[c][ok], weights=w[ok])), 3)
+TZ = pd.DataFrame(TX, columns=list(TF))
+team_z = {a: {k: round(float(TZ.iloc[ix][k]), 2) for k in TF} for ix, a in enumerate(T.abbr)}
+team_mult = {a: {k: round(v, 2) for k, v in opp_mult(team_z[a]).items()} for a in team_z}
+MODEL.update(league_players=LP, rosters=rosters, team_z=team_z, team_mult=team_mult, league_zone_fg=lgz,
+             team_info={a: dict(name=n, net=float(nr), w=int(w), l=int(l), opp=int(c)) for a, n, nr, w, l, c in zip(T.abbr, T.team, T.net_rtg, T.wins, T.losses, kmt.labels_)})
 (OUT / "model.json").write_text(json.dumps(MODEL, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
 
 # console summary

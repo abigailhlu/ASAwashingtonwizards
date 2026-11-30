@@ -40,7 +40,7 @@ header{background:var(--card);border-bottom:1px solid var(--line)}
 main{padding:24px 0 40px}
 .view{display:none}.view.on{display:block}
 .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}
-.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s9{grid-column:span 9}.s12{grid-column:span 12}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
 .card>h3{margin-bottom:4px}
 .hint{color:var(--ink2);font-size:13px}
@@ -112,10 +112,25 @@ svg text{font-family:Inter,system-ui,sans-serif}
 .lchips button{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .lchips button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .scroll{overflow-x:auto}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.bcol{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bcol h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.dcard{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:4px;background:var(--card);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.dcard:hover{border-color:var(--ink2)}
+.dcard.st{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
+.dcard .row{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink2)}
+.mbar{height:6px;background:var(--track);border-radius:3px;position:relative}.mbar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--bar)}
+.shotfig{position:relative;width:100%;aspect-ratio:50/36;max-height:520px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.shotfig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-top:8px;align-items:center}
+.edge{display:grid;grid-template-columns:minmax(60px,1fr) 3.4em;gap:10px;align-items:center}
+@media(max-width:600px){.edge{display:block}.edge .tr{display:none!important}.edge .num{text-align:left}}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;font-size:13px}
+@media(max-width:960px){.board{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
 .foot{color:var(--ink2);font-size:13px;margin-top:20px}
 .muted{color:var(--ink2)}
 .show-s{display:none}
-@media(max-width:960px){.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.ctl .s3{grid-column:span 6}.two{columns:1}}
+@media(max-width:960px){.s3,.s4,.s5,.s6,.s7,.s8,.s9{grid-column:span 12}.ctl .s3{grid-column:span 6}.two{columns:1}}
 @media(max-width:960px){.tiles.t8{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles.t6{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.ctl .s3{grid-column:span 12}.hero{font-size:46px}.br{grid-template-columns:7.5em minmax(0,1fr) 3em}.lfit button{grid-template-columns:8.5em minmax(0,1fr) 2.6em}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}td,th{padding:9px 6px}.hide-s{display:none}.show-s{display:block}h1{font-size:26px}}
 </style>
@@ -130,7 +145,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
       </div>
       <div class="poolbox"><span>Role labels</span><div class="seg" id="pool"><button data-v="league">League model</button><button data-v="local">Wizards-only</button></div></div>
     </div>
-    <nav class="tabs" id="nav"><a href="#lab" data-v="lab">Lineup lab</a><a href="#players" data-v="players">Players</a><a href="#labels" data-v="labels">Role labels</a><a href="#depth" data-v="depth">Depth chart</a><a href="#model" data-v="model">Method</a></nav>
+    <nav class="tabs" id="nav"><a href="#lab" data-v="lab">Lineup lab</a><a href="#match" data-v="match">Matchup</a><a href="#players" data-v="players">Players</a><a href="#labels" data-v="labels">Role labels</a><a href="#depth" data-v="depth">Depth board</a><a href="#model" data-v="model">Method</a></nav>
   </div>
 </header>
 <main><div class="wrap">
@@ -172,10 +187,26 @@ svg text{font-family:Inter,system-ui,sans-serif}
   </div>
 </section>
 
+<section class="view" id="v-match">
+  <div class="card g ctl" style="margin-bottom:16px">
+    <div class="step s4"><label for="mteam"><b>1</b>Opponent</label><select id="mteam"></select><span class="hint" id="mteamnote"></span></div>
+    <div class="step s4"><label for="msit"><b>2</b>Game situation</label><select id="msit"></select><span class="hint">Same weights as the lineup lab.</span></div>
+    <div class="step s4"><label><b>3</b>Wizards five</label><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="mfromlab">Use lineup lab five</button><button class="btn pri" id="mbest">Best five vs this team</button></div><span class="hint" id="mwnote"></span></div>
+  </div>
+  <div class="g">
+    <div class="card s5"><h3>Projected margin</h3>
+      <div class="verdict" style="margin-top:8px"><span class="hero" id="mnum">–</span><span class="unit">points per 100 possessions<br>Wizards five minus their five</span></div>
+      <div class="rankline" id="mline"></div>
+      <h3 style="margin:4px 0 8px">Where the edges are</h3><ul class="notes" id="medges" style="border:0;margin:0;padding:0"></ul></div>
+    <div class="card s7"><div class="ch"><h3>Spot by spot</h3><span class="hint">+ favours the Wizards · offense = shooting, creation, rim pressure · defense = perimeter D at 1–3, rim protection + boards at 4–5 · percentile points</span></div><div class="scroll"><table id="mtab"></table></div></div>
+    <div class="card s7"><div class="ch"><h3 id="mroster">Their roster</h3><span class="hint">Tick five to set their lineup · click a name to scout him</span></div><div class="roster" id="oroster"></div></div>
+    <div class="card s5" id="scout"></div>
+  </div>
+</section>
 <section class="view" id="v-players">
   <div class="g">
     <div class="card s3"><input type="search" id="q" placeholder="Search Wizards" aria-label="Search Wizards players"><div class="plist" id="plist"></div></div>
-    <div class="s9" style="grid-column:span 9;display:grid;gap:16px;align-content:start" id="pcard"></div>
+    <div class="s9" style="display:grid;gap:16px;align-content:start" id="pcard"></div>
   </div>
 </section>
 
@@ -188,10 +219,14 @@ svg text{font-family:Inter,system-ui,sans-serif}
 </section>
 
 <section class="view" id="v-depth">
-  <div class="g">
-    <div class="card s12"><div class="ch"><h3>Offensive depth chart</h3><span class="hint">Wizards minutes × Basketball Reference share of minutes at each spot · start rate = starts ÷ (games + 5)</span></div><div class="scroll"><table id="dtab"></table></div></div>
-    <div class="card s7"><div class="ch"><h3>Roster balance</h3><span class="hint">Share of Wizards minutes by label · tick = league share</span></div><div class="bars" id="balance"></div></div>
-    <div class="card s5"><h3>Reading it</h3><p class="hint" style="margin-top:6px;font-size:14px;line-height:1.6">A player can appear at more than one spot: the chart ranks minutes actually played there, which is the team's minutes-based slotting baseline. Labels say how a player plays; the spot says where. The balance chart shows surpluses (more minutes than an average team gives that role) and holes (fewer).</p><p class="hint" style="margin-top:10px;font-size:14px;line-height:1.6" id="balnote"></p></div>
+  <div class="card g ctl" style="margin-bottom:16px">
+    <div class="step s4"><label for="dteam">Team</label><select id="dteam"></select><span class="hint" id="dteamnote"></span></div>
+    <div class="step s8"><label>How to read it</label><span class="hint" style="font-size:14px;line-height:1.6">Each column is a spot on the floor. Players stack by minutes actually played there (season minutes × Basketball Reference position share), so one player can appear at two spots. The top card is the starter. Start rate = starts ÷ (games + 5).</span></div>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="g" style="margin-top:16px">
+    <div class="card s7"><div class="ch"><h3>Roster balance</h3><span class="hint">Share of minutes by role label · tick = league share</span></div><div class="bars" id="balance"></div></div>
+    <div class="card s5"><h3>What stands out</h3><p class="hint" style="margin-top:6px;font-size:14px;line-height:1.6" id="balnote"></p></div>
   </div>
 </section>
 
@@ -208,9 +243,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const $ = id => document.getElementById(id);
 const fmt = (v, d = 1) => (v > 0.049 ? "+" : v < -0.049 ? "−" : "") + Math.abs(v).toFixed(d);
 let M, E, LIDX = {};
-const st = { view: "lab", pool: "league", sit: "start", opp: -1, dev: 0, ids: [], pid: null, lab: 0, q: "", preset: "actual" };
+const st = { view: "lab", pool: "league", sit: "start", opp: -1, dev: 0, ids: [], pid: null, lab: 0, q: "", preset: "actual", dteam: "WAS", mteam: "NYK", msit: "start", mw: null, mo: null, scout: null, shotGames: "was", shotSit: "all" };
 try { Object.assign(st, JSON.parse(localStorage.getItem("wizlab2") || "{}")); } catch (e) {}
-const save = () => { try { localStorage.setItem("wizlab2", JSON.stringify({ pool: st.pool, sit: st.sit, opp: st.opp, dev: st.dev, ids: st.ids })); } catch (e) {} };
+const save = () => { try { localStorage.setItem("wizlab2", JSON.stringify({ pool: st.pool, sit: st.sit, opp: st.opp, dev: st.dev, ids: st.ids, dteam: st.dteam, mteam: st.mteam, msit: st.msit })); } catch (e) {} };
 const U = p => st.pool === "league" ? p.U_league : p.U_local;
 const order = u => u.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
 const lname = i => M.labels[i].name;
@@ -280,7 +315,11 @@ function renderPlayers() {
     <div class="tiles t8">${[["Pts / 36", b.pts36], ["Ast / 36", b.ast36], ["Reb / 36", b.trb36], ["Usage", b.usg], ["TS%", pc(b.ts)], ["3P%", pc(b.fg3)], ["BPM", b.bpm], ["On-off", b.onoff]].map(([k, v]) => `<div class="tile"><b>${esc(v ?? "–")}</b><span>${k}</span></div>`).join("")}</div></div>
    <div class="card s12"><div class="ch"><h3>Why ${esc(lname(li))}?</h3><span class="hint">Bar = ${esc(last(p.name))} vs league average (z-score) · tick = centre of the ${esc(lname(li))} cluster</span></div>
     <div class="two">${z.map(([k, v]) => div(esc(M.style_labels[k].replace(" (1=PG, 5=C)", "")), v, 3, cen[k])).join("")}</div></div>
+   <div class="card s7"><div class="ch"><h3>Shot chart</h3><span class="hint" id="shotsum"></span></div><div class="legend" id="shotctl" style="margin:0 0 10px"></div><div class="shotfig" id="shotfig"></div>
+    <div class="legend"><span class="lab"><svg width="10" height="10"><circle cx="5" cy="5" r="4" fill="var(--bar)"/></svg>Make</span><span class="lab"><svg width="10" height="10"><path d="M1 1l8 8m0-8l-8 8" stroke="var(--neg)" stroke-width="1.6"/></svg>Miss</span><span>Basketball Reference shot locations, 2025-26</span></div></div>
+   <div class="card s5"><h3>By zone</h3><p class="hint" style="margin-bottom:10px">FG% vs league average (percentage points)</p><div class="scroll"><table id="zonetab"></table></div></div>
   </div>`;
+  loadShots().then(() => renderShots(p)).catch(e => console.error("shots", e.message, e.stack));
 }
 
 /* ---------- Labels ---------- */
@@ -316,16 +355,112 @@ function renderLabels() {
   drawMap();
 }
 
-/* ---------- Depth ---------- */
+/* ---------- shared: team players ---------- */
+const TEAMNAME = a => a === "WAS" ? "Washington Wizards" : (M.team_info[a] || {}).name || a;
+const teamPlayers = a => a === "WAS"
+  ? M.wizards.filter(p => p.mp >= 100).map(p => ({ id: p.id, name: p.name, mp: p.mp, g: p.g, gs: p.gs, pcts: p.pcts, li: labI(p), was: true }))
+  : M.rosters[a].map(r => { const d = M.league_players[r.id]; const pc = d ? d.pcts : [0, 1, 2, 3, 4].map(i => i === r.slot ? 100 : 0);
+      return { id: r.id, name: r.n, mp: r.mp, g: r.g, gs: r.gs, pcts: pc, li: d ? d.U.indexOf(Math.max(...d.U)) : -1, m: r.m }; });
+const tagOrPos = (li, pos) => li >= 0 ? tag(li) : `<span class="sub">${esc(pos || "Under 500 min, no label")}</span>`;
+
+/* ---------- Depth board ---------- */
 function renderDepth() {
-  const ps = M.wizards.filter(p => p.mp >= 100);
-  const cols = SLOT.map((_, s) => ps.map(p => [p, Math.round(p.mp * p.pcts[s] / 100)]).filter(x => x[1] >= 40).sort((a, b) => b[1] - a[1]).slice(0, 4));
-  $("dtab").innerHTML = `<thead><tr><th></th>${SLOT.map((s, i) => `<th>${i + 1} · ${s}</th>`).join("")}</tr></thead><tbody>${["Starter", "2nd", "3rd", "4th"].map((r, j) => `<tr><td class="pname" style="width:5em">${r}</td>${cols.map(c => { const x = c[j]; if (!x) return "<td></td>"; const [p, m] = x; return `<td style="min-width:10em"><div class="pname">${esc(p.name)}</div><div class="sub">${m.toLocaleString()} min · ${Math.round(p.start_rate * 100)}% starts</div><div class="sub" style="margin-top:2px">${tag(labI(p))}</div></td>`; }).join("")}</tr>`).join("")}</tbody>`;
-  const tot = ps.reduce((t, p) => t + p.mp, 0), lg = M.labels.map((_, i) => M.league.reduce((t, p) => t + p.mp * p.U[i], 0)), lt = lg.reduce((t, x) => t + x, 0);
-  const rows = M.labels.map((l, i) => { const w = ps.reduce((t, p) => t + p.mp * U(p)[i], 0) / tot * 100, g = lg[i] / lt * 100; return { i, w, g, d: w - g }; });
+  const ab = st.dteam;
+  $("dteam").innerHTML = ["WAS", ...Object.keys(M.rosters).sort()].map(a => `<option value="${a}" ${a === ab ? "selected" : ""}>${esc(TEAMNAME(a))}</option>`).join("");
+  const ti = M.team_info[ab]; $("dteamnote").textContent = ti ? `${ti.w}-${ti.l} · net rating ${fmt(ti.net)} · style: ${M.opponents.find(o => o.id === ti.opp).name}` : "";
+  const ps = teamPlayers(ab);
+  const cols = SLOT.map((_, s) => ps.map(p => ({ p, m: Math.round(p.mp * p.pcts[s] / 100) })).filter(x => x.m >= 60).sort((a, b) => b.m - a.m).slice(0, 5));
+  const mx = Math.max(...cols.flat().map(x => x.m), 1);
+  $("board").innerHTML = cols.map((c, s) => `<div class="bcol"><h3><span>${s + 1} · ${SLOT[s]}</span><span class="hint">${c.reduce((t, x) => t + x.m, 0).toLocaleString()} min</span></h3>${c.map((x, j) => `<button class="dcard ${j === 0 ? "st" : ""}" data-scout="${esc(x.p.id)}" data-team="${ab}"><span class="pname">${esc(x.p.name)}</span><span class="sub">${tagOrPos(x.p.li)}</span><span class="mbar"><i style="width:${x.m / mx * 100}%"></i></span><span class="row"><span>${x.m.toLocaleString()} min here</span><span>${Math.round(x.p.gs / (x.p.g + 5) * 100)}% starts</span></span></button>`).join("") || `<p class="hint">No one with 60+ minutes here.</p>`}</div>`).join("");
+  const mod = ps.filter(p => p.li >= 0), tot = mod.reduce((t, p) => t + p.mp, 0);
+  const U2 = p => p.was ? U(E.byId[p.id]) : M.league_players[p.id].U;
+  const lg = M.labels.map((_, i) => M.league.reduce((t, p) => t + p.mp * p.U[i], 0)), lt = lg.reduce((t, x) => t + x, 0);
+  const rows = M.labels.map((l, i) => { const w = mod.reduce((t, p) => t + p.mp * U2(p)[i], 0) / tot * 100, g = lg[i] / lt * 100; return { i, w, g, d: w - g }; });
   $("balance").innerHTML = rows.map(r => `<div class="br" style="grid-template-columns:10.5em minmax(0,1fr) 6.5em"><span>${tag(r.i)}</span><span class="tr"><i style="left:0;width:${r.w * 2.5}%;background:var(--bar)"></i><span class="tick" style="left:${r.g * 2.5}%"></span></span><span class="num">${r.w.toFixed(0)}% <span style="color:${r.d > 2 ? "var(--good)" : r.d < -2 ? "var(--neg)" : "var(--ink2)"}">${fmt(r.d, 0)}</span></span></div>`).join("");
   const hole = rows.reduce((a, b) => b.d < a.d ? b : a), sur = rows.reduce((a, b) => b.d > a.d ? b : a);
-  $("balnote").innerHTML = `Biggest surplus: <b style="color:var(--ink)">${esc(lname(sur.i))}</b> (${fmt(sur.d, 0)} pts of minutes). Biggest hole: <b style="color:var(--ink)">${esc(lname(hole.i))}</b> (${fmt(hole.d, 0)}).`;
+  const st5 = cols.map(c => c[0] ? last(c[0].p.name) : "–").join(", ");
+  $("balnote").innerHTML = `Starting five by minutes at each spot: <b style="color:var(--ink)">${esc(st5)}</b>.<br><br>Biggest surplus: <b style="color:var(--ink)">${esc(lname(sur.i))}</b> (${fmt(sur.d, 0)} pts of minutes vs an average team). Biggest hole: <b style="color:var(--ink)">${esc(lname(hole.i))}</b> (${fmt(hole.d, 0)}).${ab === "WAS" ? "" : `<br><br>Labels use the league model. Players under 500 minutes have no label and are left out of the balance.`}`;
+}
+
+/* ---------- Shot charts ---------- */
+let SHOTS = null;
+const loadShots = () => SHOTS ? Promise.resolve(SHOTS) : fetch("shots.json").then(r => r.json()).then(j => SHOTS = j);
+const shotXY = s => [(s[0] + 6 - 250) / 9.7, (s[1] + 6 - 64) / 9.7];
+const zoneOf = s => { const [x, y] = shotXY(s), d = Math.hypot(x, y);
+  if (s[3]) return Math.abs(x) >= 21 && y < 9 ? 5 : 4; return d < 3 ? 0 : d < 10 ? 1 : d < 16 ? 2 : 3; };
+const ZN = ["Rim (0–3 ft)", "3–10 ft", "10–16 ft", "16 ft–3P", "Above-break 3", "Corner 3"];
+const ZLG = () => { const z = M.league_zone_fg; return [z.fg_00_03, z.fg_03_10, z.fg_10_16, z.fg_16_3p, (z.fg_3p * 1.0), z.fg_corner3]; };
+function courtSVG(dots) {
+  const ln = `fill="none" stroke="var(--ink2)" stroke-width="0.15" opacity=".55"`;
+  const yb = -5.25, ft = 13.75, top = 30.75;
+  const ay = Math.sqrt(23.75 * 23.75 - 22 * 22);
+  return `<svg viewBox="-25 ${yb} 50 ${top - yb}" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Shot chart">
+   <rect x="-25" y="${yb}" width="50" height="${top - yb}" ${ln}/>
+   <rect x="-8" y="${yb}" width="16" height="${ft - yb + 5.25 - 5.25}" ${ln}/><rect x="-6" y="${yb}" width="12" height="${ft - yb}" ${ln}/>
+   <circle cx="0" cy="${ft}" r="6" ${ln}/><path d="M -4 0 A 4 4 0 0 0 4 0" ${ln}/>
+   <line x1="-3" x2="3" y1="-1.25" y2="-1.25" stroke="var(--ink2)" stroke-width="0.25"/><circle cx="0" cy="0" r="0.75" fill="none" stroke="var(--neg)" stroke-width="0.2"/>
+   <path d="M -22 ${yb} V ${ay} A 23.75 23.75 0 0 0 22 ${ay} V ${yb}" ${ln}/>
+   ${dots}</svg>`;
+}
+function shotFilter(arr, p) {
+  return arr.filter(s => (st.shotGames === "all" || s[7] === 1) && (st.shotSit === "all" || (st.shotSit === "q4" ? s[4] >= 4 : (s[4] >= 4 && s[5] <= 300 && Math.abs(s[6]) <= 5))));
+}
+function renderShots(p) {
+  if (!$("shotfig") || !p) return;
+  const all = (SHOTS && SHOTS[p.id]) || [];
+  const traded = all.some(s => s[7] === 0);
+  const sh = shotFilter(all, p).filter(s => shotXY(s)[1] < 30.5);
+  const dots = sh.map(s => { const [x, y] = shotXY(s); return s[2] ? `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="0.42" fill="var(--bar)" opacity=".85"/>` : `<path d="M${(x - .3).toFixed(2)} ${(y - .3).toFixed(2)}l.6 .6m0 -.6l-.6 .6" stroke="var(--neg)" stroke-width="0.14" opacity=".55"/>`; }).join("");
+  const z = ZN.map(() => [0, 0]); shotFilter(all, p).forEach(s => { const k = zoneOf(s); z[k][0]++; z[k][1] += s[2]; });
+  const tot = z.reduce((t, x) => t + x[0], 0), made = z.reduce((t, x) => t + x[1], 0), lg = ZLG();
+  $("shotfig").innerHTML = courtSVG(dots);
+  $("shotctl").innerHTML = `<div class="seg">${[["was", "Wizards games"], ["all", "Full season"]].map(([k, v]) => `<button class="${st.shotGames === k ? "on" : ""}" data-sg="${k}" ${!traded && k === "all" ? "disabled" : ""}>${v}</button>`).join("")}</div>
+    <div class="seg">${[["all", "All"], ["q4", "4th qtr + OT"], ["clutch", "Clutch"]].map(([k, v]) => `<button class="${st.shotSit === k ? "on" : ""}" data-ss="${k}">${v}</button>`).join("")}</div>`;
+  $("shotsum").innerHTML = `<b>${tot.toLocaleString()}</b> shots · <b>${tot ? (made / tot * 100).toFixed(1) : "–"}%</b> FG${st.shotSit === "clutch" ? " · clutch = 4th/OT, last 5 min, within 5" : ""}${traded ? "" : ""}`;
+  $("zonetab").innerHTML = `<thead><tr><th>Zone</th><th class="num">FGA</th><th class="num">Share</th><th class="num">FG%</th><th class="num">vs lg</th></tr></thead><tbody>${z.map(([a, m], k) => { const f = a ? m / a : null, d = f == null ? null : (f - lg[k]) * 100;
+    return `<tr><td>${ZN[k]}</td><td class="num">${a}</td><td class="num">${tot ? Math.round(a / tot * 100) : 0}%</td><td class="num">${f == null ? "–" : (f * 100).toFixed(1)}</td><td class="num" style="color:${d == null || a < 15 ? "var(--ink2)" : d > 2 ? "var(--good)" : d < -2 ? "var(--neg)" : "var(--ink2)"}">${d == null ? "–" : fmt(d)}</td></tr>`; }).join("")}</tbody>`;
+}
+
+/* ---------- Matchup ---------- */
+function oppDefault(ab) { return M.rosters[ab].filter(r => r.m).sort((a, b) => b.gs - a.gs || b.mp - a.mp).slice(0, 5).map(r => r.id); }
+function zoneBars(z) {
+  const lg = ZLG(), names = ["Rim", "3–10 ft", "10–16 ft", "16 ft–3P", "3P"];
+  return `<div class="bars">${names.map((n, k) => { const f = z.f[k] ?? 0, p = z.p[k]; return `<div class="br" style="grid-template-columns:5.5em minmax(0,1fr) 7em"><span>${n}</span><span class="tr"><i style="left:0;width:${Math.min(100, f * 200)}%;background:var(--bar)"></i></span><span class="num">${Math.round(f * 100)}% · ${p == null ? "–" : (p * 100).toFixed(0)}<span class="sub">${p == null ? "" : " (" + fmt((p - lg[k]) * 100, 0) + ")"}</span></span></div>`; }).join("")}</div><p class="hint" style="margin-top:6px">Share of his shots · FG% (vs league average)</p>`;
+}
+function renderScout() {
+  const id = st.scout, d = id && M.league_players[id];
+  if (!d) { $("scout").innerHTML = `<h3>Scouting card</h3><p class="hint" style="margin-top:6px">Click a player in their roster (or on the depth board) to see his role, skills and shot profile.</p>`; return; }
+  const o = order(d.U);
+  $("scout").innerHTML = `<div class="ch" style="margin-bottom:4px"><h3>${esc(d.n)}</h3><span class="hint">${esc(d.pos)} · age ${d.age}</span></div>
+   <p class="hint">${tag(o[0][1])} ${Math.round(o[0][0] * 100)}%${o[1][0] >= .25 ? ` · ${esc(lname(o[1][1]))} ${Math.round(o[1][0] * 100)}%` : ""} · BPM ${esc(d.bpm)} · usage ${esc(d.usg)}</p>
+   <h3 style="margin:14px 0 8px;font-size:14px">Skills (league percentile)</h3><div class="bars">${M.skills.map((k, i) => pct(esc(M.skill_labels[k]), d.sk[i])).join("")}</div>
+   <h3 style="margin:14px 0 8px;font-size:14px">Shot profile</h3>${zoneBars(d.zone)}`;
+}
+function renderMatch() {
+  const ab = st.mteam;
+  $("mteam").innerHTML = Object.keys(M.rosters).sort().map(a => `<option value="${a}" ${a === ab ? "selected" : ""}>${esc(TEAMNAME(a))}</option>`).join("");
+  const ti = M.team_info[ab]; $("mteamnote").textContent = `${ti.w}-${ti.l} · net ${fmt(ti.net)} · ${M.opponents.find(o => o.id === ti.opp).name}`;
+  $("msit").innerHTML = Object.entries(M.situations).map(([k, v]) => `<option value="${k}" ${k === st.msit ? "selected" : ""}>${esc(v.name)}</option>`).join("");
+  if (!st.mo || st.mo.length !== 5 || !st.mo.every(i => M.rosters[ab].some(r => r.id === i))) st.mo = oppDefault(ab);
+  if (!st.mw || st.mw.length !== 5) st.mw = [...st.ids.length === 5 ? st.ids : M.starters];
+  $("mwnote").textContent = "Wizards: " + st.mw.map(i => last(E.byId[i].name)).join(", ");
+  const r = E.matchup(st.mw, st.mo, st.msit, ab);
+  $("mnum").textContent = fmt(r.sa.total - r.sb.total);
+  $("mline").innerHTML = `Wizards five ${fmt(r.sa.total)} vs an average lineup · ${esc(TEAMNAME(ab).split(" ").slice(-1)[0])} five ${fmt(r.sb.total)}. Weights adjusted for how ${esc(ab)} plays.`;
+  const ed = [];
+  r.spots.forEach(x => { const W = last(x.w.name), O = last(x.o.name), sp = SLOT[x.s];
+    ed.push([x.ourO, x.ourO >= 0 ? `${W} attacking ${O} (${sp})` : `${O} guarding ${W} (${sp})`]);
+    ed.push([-x.theirO, -x.theirO >= 0 ? `${W} defending ${O} (${sp})` : `${O} attacking ${W} (${sp})`]); });
+  ed.sort((a, b) => b[0] - a[0]);
+  const pick = [...ed.slice(0, 2), ...ed.slice(-2).reverse()];
+  $("medges").innerHTML = pick.map(([v, t]) => `<li><span>${v >= 0 ? "Edge" : "Risk"}: ${esc(t)}</span><span class="num" style="color:${v >= 0 ? "var(--good)" : "var(--neg)"}">${fmt(v, 0)}</span></li>`).join("");
+  const dv = v => { const w = Math.min(50, Math.abs(v) / 60 * 50); return `<span class="tr" style="display:block;min-width:70px"><span class="mid"></span><i style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:${v >= 0 ? "var(--bar)" : "var(--neg)"}"></i></span>`; };
+  $("mtab").innerHTML = `<thead><tr><th>Spot</th><th>Wizards</th><th>${esc(ab)}</th><th><span class="hide-s">Our offense vs their D</span><span class="show-s">Our O</span></th><th><span class="hide-s">Our D vs their offense</span><span class="show-s">Our D</span></th><th class="num hide-s">Size</th></tr></thead><tbody>${r.spots.map(x => `<tr><td class="spot">${SLOT[x.s]}</td><td><div class="pname">${esc(last(x.w.name))}</div><div class="sub hide-s">${tag(labI(x.w))}</div></td><td><button class="btn" style="border:0;padding:0;min-height:0;background:none;text-align:left" data-scout="${esc(x.o.id)}"><div class="pname">${esc(last(x.o.name))}</div></button><div class="sub hide-s">${tag(order(x.o.U_league)[0][1])}</div></td><td><div class="edge">${dv(x.ourO)}<span class="num">${fmt(x.ourO, 0)}</span></div></td><td><div class="edge">${dv(-x.theirO)}<span class="num">${fmt(-x.theirO, 0)}</span></div></td><td class="num hide-s">${fmt(x.size, 1)}</td></tr>`).join("")}</tbody>`;
+  $("mroster").textContent = `${TEAMNAME(ab)} roster`;
+  $("oroster").innerHTML = M.rosters[ab].map(p => { const d = M.league_players[p.id], on = st.mo.includes(p.id);
+    return `<button class="pt ${on ? "on" : ""}" data-oid="${esc(p.id)}" ${p.m ? "" : "disabled title='Under 500 minutes: not in the model'"} aria-pressed="${on}"><span class="box"></span><span class="pname">${esc(p.n)}</span><span class="m">${p.mp.toLocaleString()} min</span><span class="sub">${d ? tag(d.U.indexOf(Math.max(...d.U))) : `<span class="sub">${esc(p.pos)} · no label</span>`}</span></button>`; }).join("");
+  if (!st.scout || !M.league_players[st.scout]) st.scout = st.mo[0];
+  renderScout();
 }
 
 /* ---------- Method ---------- */
@@ -341,7 +476,7 @@ function renderModel() {
    <p class="hint" style="margin-top:12px;font-size:14px;line-height:1.6">Then situation multipliers, opponent multipliers from the opponent cluster centre, and fit penalties (no ball handler, under two shooters, no rim protector, too many high-usage players, players off their usual spot).</p></div>
   <div class="card s4"><h3>3 · Opponent styles</h3><p class="hint" style="margin:6px 0 12px;font-size:14px;line-height:1.6">k-means on 10 team style stats, k = ${m.team_k} (silhouette ${m.team_sil}: a loose fit, so read these as tendencies).</p>
    ${tb([{ t: "Style" }, { t: "Teams" }], M.opponents.slice(1).map(o => `<tr><td class="pname">${esc(o.name)}</td><td class="sub">${o.teams.map(t => esc(M.teams.find(x => x.team === t).abbr)).join(", ")}</td></tr>`).join(""))}
-   <h3 style="margin-top:18px">Limits</h3><p class="hint" style="margin-top:6px;font-size:14px;line-height:1.6">Box score and play-by-play only: defensive roles are inferred from steals, blocks, rebounds and DBPM. Lineup scores are model estimates; Basketball Reference no longer serves 5-man lineup results. Players under 300 Wizards minutes are labelled but left out of the lineup tester.</p></div>`;
+   <h3 style="margin-top:18px">Limits</h3><p class="hint" style="margin-top:6px;font-size:14px;line-height:1.6">Box score and play-by-play only: defensive roles are inferred from steals, blocks, rebounds and DBPM. Lineup scores are model estimates; Basketball Reference no longer serves 5-man lineup results. Players under 300 Wizards minutes are labelled but left out of the lineup tester. Shot charts (dot locations) exist for the 23 Wizards; opponents get zone profiles. Matchups pair players by spot and don't model switching or help defense.</p></div>`;
   $("copycsv").onclick = () => {
     const h = "player_id_bbref,player_name,season,minutes,role_1,p1,role_2,p2,bbref_position_label,model_version";
     const rows = M.wizards.map(p => { const o = order(U(p)); return [p.id, `"${p.name}"`, "2025-26", p.mp, lname(o[0][1]), o[0][0].toFixed(2), o[1][0] >= .25 ? lname(o[1][1]) : "", o[1][0] >= .25 ? o[1][0].toFixed(2) : "", p.pos_est, st.pool === "league" ? "v2-kmeans-league" : "v2-kmeans-wizards"].join(","); });
@@ -350,7 +485,7 @@ function renderModel() {
 }
 
 /* ---------- routing + events ---------- */
-const VIEWS = { lab: renderLab, players: renderPlayers, labels: renderLabels, depth: renderDepth, model: renderModel };
+const VIEWS = { lab: renderLab, match: renderMatch, players: renderPlayers, labels: renderLabels, depth: renderDepth, model: renderModel };
 function render() {
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + st.view));
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === st.view));
@@ -359,12 +494,15 @@ function render() {
 }
 function route() { const h = location.hash.slice(1); st.view = VIEWS[h] ? h : "lab"; render(); }
 function loadPreset(k) { st.preset = k; st.ids = k === "actual" ? [...M.starters] : [...results()[k].a.ids]; render(); }
+function handleOid(id) { if (st.mo.includes(id)) { if (st.mo.length > 1) st.mo = st.mo.filter(x => x !== id); } else st.mo = st.mo.length < 5 ? [...st.mo, id] : [...st.mo.slice(1), id]; st.scout = id;
+  if (st.mo.length === 5) renderMatch(); else { renderScout(); document.querySelectorAll("#oroster .pt").forEach(b => b.classList.toggle("on", st.mo.includes(b.dataset.oid))); $("mnum").textContent = "–"; $("mline").textContent = `Pick ${5 - st.mo.length} more of their players.`; } }
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   const d = t.dataset;
   if (t.parentElement.id === "pool") { st.pool = d.v; render(); }
   else if (d.load) loadPreset(d.load);
   else if (d.rm) { st.ids = st.ids.filter(x => x !== d.rm); st.preset = "custom"; render(); }
+  else if (d.oid) { handleOid(d.oid); }
   else if (t.classList.contains("pt")) { const id = d.id; if (st.ids.includes(id)) st.ids = st.ids.filter(x => x !== id); else st.ids = st.ids.length < 5 ? [...st.ids, id] : [...st.ids.slice(1), id]; st.preset = "custom"; render(); }
   else if (t.classList.contains("pl")) { st.pid = d.id; renderPlayers(); }
   else if (d.step) { const W = M.wizards, i = W.indexOf(E.byId[st.pid]); st.pid = W[(i + +d.step + W.length) % W.length].id; renderPlayers(); }
@@ -372,7 +510,15 @@ document.addEventListener("click", e => {
   else if (d.i != null) { st.lab = +d.i; renderLabels(); }
   else if (d.lstep) { st.lab = (st.lab + +d.lstep + M.labels.length) % M.labels.length; renderLabels(); }
   else if (d.id && t.closest("#lcard")) { st.pid = d.id; location.hash = "players"; }
+  else if (d.sg) { st.shotGames = d.sg; renderShots(E.byId[st.pid]); }
+  else if (d.ss) { st.shotSit = d.ss; renderShots(E.byId[st.pid]); }
+  else if (d.scout) { if (d.team === "WAS") { st.pid = d.scout; location.hash = "players"; } else if (d.team) { st.mteam = d.team; st.mo = null; st.scout = d.scout; location.hash = "match"; } else { st.scout = d.scout; renderScout(); } }
 });
+$("dteam").onchange = e => { st.dteam = e.target.value; renderDepth(); save(); };
+$("mteam").onchange = e => { st.mteam = e.target.value; st.mo = null; st.scout = null; renderMatch(); save(); };
+$("msit").onchange = e => { st.msit = e.target.value; renderMatch(); save(); };
+$("mfromlab").onclick = () => { st.mw = [...st.ids.length === 5 ? st.ids : M.starters]; renderMatch(); };
+$("mbest").onclick = () => { const R = E.search(st.msit, { mult: M.team_mult[st.mteam] || {} }, st.dev); st.mw = [...R.best.a.ids]; renderMatch(); };
 $("sit").onchange = e => { st.sit = e.target.value; if (st.preset !== "custom" && st.preset !== "actual") loadPreset(st.preset); else render(); };
 $("opp").onchange = e => { st.opp = +e.target.value; if (st.preset !== "custom" && st.preset !== "actual") loadPreset(st.preset); else render(); };
 $("preset").onchange = e => { if (e.target.value !== "custom") loadPreset(e.target.value); };

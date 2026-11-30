@@ -19,8 +19,16 @@ const Engine = (M) => {
     const mm = ps.reduce((t, p, i) => t + Math.max(0, 1 - p.pcts[slot[i]] / 100 - 0.5), 0);
     return { slot, mm };
   }
+  const SK = M.skills;
+  const LPC = {};
+  function lp(id) {   // league player -> same shape as a Wizards player
+    if (LPC[id]) return LPC[id];
+    const d = M.league_players[id]; if (!d) return null;
+    return LPC[id] = { id, name: d.n, age: d.age, pos: d.pos, pos_est: d.pe, pcts: d.pcts, U_league: d.U, U_local: d.U,
+      skills: Object.fromEntries(SK.map((k, i) => [k, d.sk[i]])), impact_raw: d.imp, box: { ast_pct: d.ast, bpm: d.bpm, usg: d.usg, ts: d.ts, pts36: d.pts }, zone: d.zone, league: true };
+  }
   function analyse(ids) {
-    const ps = ids.map(i => byId[i]); const S = k => ps.map(p => p.skills[k]); const pos = ps.map(p => p.pos_est);
+    const ps = ids.map(i => typeof i === "string" ? (byId[i] || lp(i)) : i); const S = k => ps.map(p => p.skills[k]); const pos = ps.map(p => p.pos_est);
     const f = { talent: ps.reduce((t, p) => t + p.impact_raw, 0) };
     f.creation = top3(S("creation"), [0.6, 0.3, 0.1]); f.playmaking = top3(S("playmaking"), [0.6, 0.3, 0.1]);
     for (const k of ["shooting", "rim_pressure", "rebounding", "perimeter_d", "ball_security"]) f[k] = mean(S(k));
@@ -79,6 +87,18 @@ const Engine = (M) => {
     out.top = scored.slice(0, 5); out.all = scored.map(x => x.s.total);
     return out;
   }
-  return { analyse, score, search, byId, rot, RULES };
+  // head-to-head: Wizards five vs an opponent five
+  function matchup(wIds, oIds, sit, abbr, dev = 0) {
+    const a = analyse(wIds), b = analyse(oIds);
+    const sa = score(a, sit, { mult: M.team_mult[abbr] || {} }, dev), sb = score(b, sit, { mult: M.team_mult.WAS || {} }, 0);
+    const bySlot = x => { const o = []; x.ps.forEach((p, i) => o[x.slot[i]] = p); return o; };
+    const W = bySlot(a), O = bySlot(b);
+    const off = (p, s) => (p.skills.shooting + p.skills.creation + p.skills.rim_pressure) / 3;
+    const def = (p, s) => s >= 3 ? (p.skills.rim_protection + p.skills.rebounding) / 2 : p.skills.perimeter_d;
+    const spots = [0, 1, 2, 3, 4].map(s => ({ s, w: W[s], o: O[s], ourO: off(W[s], s) - def(O[s], s), theirO: off(O[s], s) - def(W[s], s),
+      size: W[s].pos_est - O[s].pos_est, imp: W[s].impact_raw - O[s].impact_raw }));
+    return { a, b, sa, sb, margin: (sa.total - sa.devB) - sb.total + sa.devB, spots };
+  }
+  return { analyse, score, search, matchup, byId, rot, RULES, lp };
 };
 if (typeof module !== "undefined") module.exports = Engine;
